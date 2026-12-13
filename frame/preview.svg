@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 398" width="1100" height="398" role="img" aria-labelledby="title">
+<title id="title">Frame · Зал для подкаста · Зал Ink забронирован</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.65"><stop stop-color="#632815"/><stop offset="1" stop-color="#a33e18"/></linearGradient>
+  <clipPath id="bounds"><rect width="1100" height="398" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#bounds)" font-family="Segoe UI,Arial,sans-serif">
+<rect width="1100" height="398" rx="30" fill="url(#bg)"/>
+<g fill="none" stroke="#ffb985" opacity=".28" transform="rotate(-23 367 188)">
+  <ellipse cx="367" cy="188" rx="355" ry="129"/>
+  <ellipse cx="367" cy="188" rx="397" ry="162"/>
+  <ellipse cx="367" cy="188" rx="439" ry="195"/>
+</g>
+<circle cx="52" cy="53" r="7" fill="#ffb985"/>
+<text x="73" y="60" fill="white" font-size="19" letter-spacing="3" font-weight="bold">02  /  БРОНИРОВАНИЕ</text>
+<text x="40" y="163" font-size="93" font-weight="bold" letter-spacing="-4" fill="white">Frame</text>
+<g transform="translate(-18 183) scale(1.6)"><g transform="rotate(8 163 58)"><rect x="94" y="29" width="140" height="79" rx="14" fill="#2f1924"/><rect x="94" y="25" width="140" height="78" rx="14" fill="#fe9c67"/><path d="M124 26L132 13H178L187 26Z" fill="#ffe2c3"/><rect x="94" y="43" width="140" height="42" fill="#ffdfb4"/><rect x="107" y="18" width="14" height="8" rx="2" fill="#fff2de"/><circle cx="162" cy="62" r="38" fill="#341b28"/><circle cx="162" cy="62" r="31" fill="#a95336"/><circle cx="162" cy="62" r="26" fill="#231c30"/><circle cx="155" cy="56" r="12" fill="#675b9b"/><circle cx="149" cy="52" r="5" fill="#fff"/><rect x="205" y="31" width="18" height="8" rx="2" fill="#361d26"/></g></g>
+<g stroke="white" stroke-width="3.5" stroke-linecap="round"><path d="M398 108v30m-15-15h30M55 276v16m-8-8h16"/></g>
+<g transform="translate(505 26)">
+<rect width="554" height="350" y="5" rx="24" fill="#121421" opacity=".18"/>
+<rect width="554" height="346" rx="23" fill="#f2f3f7"/>
+<g transform="translate(20 18)">
+<rect width="409" height="82" rx="16" fill="white"/>
+<text x="21" y="34" font-size="26" font-weight="bold" fill="#181a23">Зал для подкаста</text>
+<text x="21" y="63" font-size="22" fill="#525667">Ink · 12 000 ₸ за час</text>
+<rect x="215" y="96" width="298" height="52" rx="20" fill="#a33e18"/>
+<text x="364" y="130" text-anchor="middle" fill="white" font-size="23" font-weight="600">Подтвердить бронь</text>
+<rect y="162" width="438" height="87" rx="16" fill="#fff"/>
+<circle cx="31" cy="193" r="13" fill="#a33e18"/><path d="M25 193l4 4 8-9" stroke="white" fill="none" stroke-width="3"/>
+<text x="55" y="201" font-size="25" font-weight="bold" fill="#181a23">Зал Ink забронирован</text>
+<text x="20" y="232" font-size="22" fill="#525667">Завтра, 12:00–13:00 · Алматы</text>
+<rect y="256" width="438" height="55" rx="14" fill="#ffebdd"/>
+<text x="219" y="292" text-anchor="middle" fill="#632815" font-size="23" font-weight="bold">Мои брони</text>
+</g></g></g></svg>

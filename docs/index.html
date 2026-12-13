@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Саламат Серик · Telegram-боты для бизнеса</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191b25;--quiet:#5e616b;--paper:#f8f8f5;--accent:#6242ce;--soft:#e9e3ff;--mid:#c6b7ff;--deep:#322276}
+body{margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;background:var(--paper);-webkit-font-smoothing:antialiased}
+body.frame{--accent:#a33e18;--soft:#ffebdd;--mid:#ffb985;--deep:#632815}
+body.spark{--accent:#006b59;--soft:#d7f6eb;--mid:#79e0c4;--deep:#074a41}
+button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #368ae3;outline-offset:3px}
+header,main,footer{width:min(1140px,92%);margin:auto}
+header,nav,.author,.github,.top,.brand,.statehead,footer,.tag,.action,.tagline{display:flex;align-items:center}
+header,footer,.top,.statehead,.action{justify-content:space-between}
+header{min-height:88px;border-bottom:1px solid #dbdbd9;gap:16px}
+.author{gap:10px;font-weight:720;font-size:18px;letter-spacing:-.6px}
+.author svg{width:35px}
+.github{gap:8px;font-weight:600;font-size:14px}
+.github:hover,.reset:hover{text-decoration:underline}
+nav{background:#eaeae7;padding:4px;border-radius:14px;gap:3px}
+nav a{display:flex;gap:9px;align-items:center;justify-content:center;border-radius:11px;padding:9px 19px;font-size:14px;font-weight:650}
+nav a[aria-current="page"]{background:#1b1c24;color:#fff;box-shadow:0 2px 5px #15181f22}
+.dot{height:9px;width:9px;display:inline-block;border-radius:50%;background:#b297ff}
+nav a:nth-child(2) .dot{background:#ff915c}
+nav a:nth-child(3) .dot{background:#29bb94}
+main{display:grid;grid-template-columns: .92fr 1.08fr;gap:6%;padding:32px 0;align-items:center}
+article{padding:20px 0 20px 6%}
+.tag,.tagline,.mono{font:650 11px/1.5 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.tag{gap:12px;color:var(--accent)}
+.tag:before{content:"";width:30px;height:2px;background:currentColor}
+h1{font-size:clamp(48px,5.1vw,75px);line-height:1.01;letter-spacing:-.061em;margin:21px 0;font-weight:740}
+h1 span{color:var(--accent)}
+p{margin:0}
+#intro{color:var(--quiet);font-size:18px;line-height:1.5;max-width:405px}
+#manager{border:1px solid #dbdbd9;border-radius:20px;padding:21px 22px 18px;background:#fff;margin-top:34px;max-width:430px;box-shadow:0 4px 10px #18281c04}
+.statehead{gap:8px;font-size:15px;font-weight:680;margin-bottom:14px}
+.tagline{font-size:10px;letter-spacing:1px;color:var(--accent);gap:6px;padding:4px 9px;background:var(--soft);border-radius:16px}
+.tagline .dot{background:var(--accent);width:6px;height:6px}
+dl{margin:0;font-size:14px}
+dl div{display:grid;grid-template-columns:auto 1fr;gap:12px;border-top:1px solid #ecece9;padding:9px 0}
+dl div:last-child{padding-bottom:0}
+dt{color:var(--quiet)}
+dd{margin:0;font-weight:620;text-align:right;overflow-wrap:anywhere}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:var(--mid);border-radius:30px;display:grid;place-items:center;padding:42px 18px;min-height:595px}
+#stage:before,#stage:after{content:"";position:absolute;z-index:-1;width:130%;aspect-ratio:1;border:1px solid #ffffff88;border-radius:50%;left:-48%;top:-35%;box-shadow:0 0 0 35px #ffffff16,0 0 0 85px #ffffff12,0 0 0 145px #ffffff16;pointer-events:none}
+#stage:after{left:35%;top:53%;width:96%}
+.chat{background:#f2f3f6;border:6px solid #22232d;border-radius:32px;width:min(100%,367px);overflow:hidden;box-shadow:0 28px 50px -24px #15143166,0 3px 0 #12131c}
+.top{padding:13px 16px;background:white;border-bottom:1px solid #dedfe54d}
+.brand{font-size:16px;gap:10px;line-height:1.2}
+.brand small{display:block;font-size:12px;color:var(--quiet);margin-top:3px}
+#avatar{color:white;background:var(--accent);height:36px;width:36px;display:grid;place-items:center;border-radius:50%;font-weight:800;font-size:20px}
+.reset{font-size:13px;color:var(--accent);font-weight:650;padding:8px 0 8px 6px}
+#dialog{padding:14px 15px 15px;min-height:386px}
+#art{border-radius:15px 15px 3px 3px;overflow:hidden;margin-bottom:5px}
+#art svg{width:100%;display:block}
+.note{background:white;padding:13px 15px;border-radius:6px 15px 15px;line-height:1.38;font-size:14px}
+.note strong{display:block;font-size:16px;letter-spacing:-.3px;margin-bottom:5px}
+#message{white-space:pre-line}
+#last{width:fit-content;max-width:94%;background:var(--accent);color:white;margin:5px 0 10px auto;font-size:14px;padding:9px 13px;border-radius:14px 14px 4px 14px}
+#keys{display:grid;gap:5px;margin-top:8px}
+.action{min-height:43px;border-radius:11px;color:var(--deep);background:var(--soft);text-align:left;font-size:14px;font-weight:630;padding:10px 14px;gap:3px;transition:filter .15s,transform .15s}
+.action:hover{filter:brightness(.965);transform:translateY(-1px)}
+.action b{font-weight:400;font-size:18px;line-height:1}
+.primary{background:var(--accent);color:white}
+.back{justify-content:center;background:transparent;color:var(--quiet);font-size:13px;min-height:33px}
+.chatfoot{padding:0 13px 15px;color:#626472;text-align:center;font-size:12px}
+footer{gap:15px;font-size:13px;color:var(--quiet);padding:18px 0 24px;border-top:1px solid #dbdbd9}
+.fade{animation:flow .2s ease-out}
+@keyframes flow{from{opacity:.5;transform:translateY(3px)}}
+@media(max-width:910px){main{gap:3%}article{padding-left:0}nav a{padding:8px 14px}h1{font-size:5.6vw}#intro{font-size:16px}.statehead{font-size:14px}#manager{padding:16px}#stage{padding:26px 12px}}
+@media(max-width:735px){header,main,footer{max-width:510px}header{flex-wrap:wrap;gap:14px;padding:12px 0 14px}.author{font-size:16px}nav{order:3;width:100%}nav a{flex:1;padding:8px 5px}.tag{font-size:10px}main{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:20px 0}article{display:contents}.copy{order:1}#stage{order:2;border-radius:22px;min-height:0;padding:19px 9px}#manager{order:3;margin:0;max-width:none}h1{margin:9px 0 12px;font-size:clamp(32px,8.5vw,45px)}h1 br{display:none}#intro{font-size:15px}#dialog{min-height:0;padding:11px}.chat{border-width:4px;border-radius:24px}.action{font-size:14px}footer{align-items:flex-start;flex-direction:column;gap:5px}.top{padding:10px 13px}.note{padding:11px 13px}.chatfoot{padding:0 8px 9px}#art svg{max-height:104px;object-fit:cover}#art{background:var(--deep)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="author"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#1a1c24"/><path d="M26 9H15a5 5 0 0 0 0 10h6a4 4 0 0 1 0 8H10" stroke="#fff" stroke-width="4" fill="none"/><circle cx="26" cy="9" r="3" fill="#b9ff6a"/></svg>Саламат Серик</div>
+<nav aria-label="Выбрать бота"><a href="#orbit"><i class="dot"></i>Orbit</a><a href="#frame"><i class="dot"></i>Frame</a><a href="#spark"><i class="dot"></i>Spark</a></nav>
+<a class="github" href="https://github.com/SerikSalamat/telegram-bot-portfolio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<article>
+<div class="copy"><div class="tag" id="tag"></div><h1 id="title"></h1><p id="intro"></p></div>
+<section id="manager" aria-label="Вид администратора"><div class="statehead">Что видит администратор<span class="tagline"><i class="dot"></i>Демо</span></div><dl id="receipt" aria-live="polite"></dl></section>
+</article>
+<section id="stage" aria-label="Пример диалога">
+<div class="chat"><div class="top"><div class="brand"><span id="avatar"></span><div><strong id="name"></strong><small>Telegram-бот · демо</small></div></div><button class="reset" id="reset">↻ Сначала</button></div>
+<div id="dialog"><div id="last" hidden></div><div id="art"></div><div class="note" role="status"><strong id="heading"></strong><p id="message"></p></div><div id="keys"></div></div>
+<div class="chatfoot">Симулятор · данные остаются на устройстве</div></div>
+</section>
+</main>
+<footer><span>Портфолио · Python и SQLite</span><span>Все примеры вымышлены. Оплаты и записи тестовые.</span></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const bots = {
+ orbit:['Orbit','01 / Клуб монтажа','Оплата','подписки','Выберите тариф и проверьте, как бот открывает урок после оплаты. Попробуйте также отказ банка и повторный платёж.'],
+ frame:['Frame','02 / Фотостудия','Бронирование','студии','Выберите зал, день и свободный час. После подтверждения время исчезнет из расписания. Отмените бронь, чтобы вернуть его.'],
+ spark:['Spark','03 / Школа программирования','Запись на','пробный урок','Подберите курс по возрасту, затем выберите филиал и время. Администратор получит готовую заявку для согласования занятия.']
+};
+const art = {
+ orbit:'<g transform="rotate(-12 165 60)"><rect x="91" y="17" width="151" height="94" rx="14" fill="#110843" opacity=".55"/><rect x="91" y="12" width="151" height="94" rx="14" fill="#e5dcff"/><path d="M130 106Q170 16 242 34V92Q242 106 228 106Z" fill="#b09aff"/><path d="M162 106Q199 49 242 55V92Q242 106 228 106Z" fill="#8059fa"/><rect x="106" y="32" width="24" height="18" rx="5" fill="#7451cc"/><path d="M109 41H127M118 34V49" stroke="#e5dcff"/><text x="105" y="88" font-size="20" font-weight="700" fill="#322276">Orbit</text></g><g transform="translate(227 74)"><circle r="25" fill="#ceff81"/><path d="m-11 -1 8 8 15-16" fill="none" stroke="#233514" stroke-linecap="round" stroke-width="5"/></g>',
+ frame:'<g transform="rotate(8 163 58)"><rect x="94" y="29" width="140" height="79" rx="14" fill="#2f1924"/><rect x="94" y="25" width="140" height="78" rx="14" fill="#fe9c67"/><path d="M124 26L132 13H178L187 26Z" fill="#ffe2c3"/><rect x="94" y="43" width="140" height="42" fill="#ffdfb4"/><rect x="107" y="18" width="14" height="8" rx="2" fill="#fff2de"/><circle cx="162" cy="62" r="38" fill="#341b28"/><circle cx="162" cy="62" r="31" fill="#a95336"/><circle cx="162" cy="62" r="26" fill="#231c30"/><circle cx="155" cy="56" r="12" fill="#675b9b"/><circle cx="149" cy="52" r="5" fill="#fff"/><rect x="205" y="31" width="18" height="8" rx="2" fill="#361d26"/></g>',
+ spark:'<g transform="rotate(-8 162 60)"><rect x="104" y="17" width="120" height="90" rx="19" fill="#052c2e"/><rect x="104" y="10" width="120" height="92" rx="19" fill="#a4ffde"/><rect x="114" y="27" width="100" height="47" rx="14" fill="#103f43"/><g fill="#cbff65"><rect x="136" y="39" width="11" height="22" rx="6"/><rect x="181" y="39" width="11" height="22" rx="6"/></g><path d="M153 82Q164 95 175 82" fill="none" stroke="#13634f" stroke-linecap="round" stroke-width="4"/><path d="M84 32L67 48L84 64M243 45L260 61L243 77" stroke="#cdff66" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
+};
+function picture(){
+  return '<svg viewBox="0 0 326 118" aria-hidden="true"><rect width="326" height="118" fill="var(--deep)"/><g fill="none" stroke="white" opacity=".2" transform="rotate(-19 163 59)"><ellipse cx="163" cy="59" rx="176" ry="56"/><ellipse cx="163" cy="59" rx="154" ry="41"/></g><path d="M45 25v22M34 36h22M279 72v13M272 78h14" stroke="white" stroke-width="3" stroke-linecap="round"/>'+art[mode]+'</svg>';
+}
+let mode, state, last;
+const cash = n => n.toLocaleString('ru-RU')+' ₸';
+const day = offset => {
+  const date = new Date(Date.now() + 18000000 + offset*86400000);
+  return date.toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'});
+};
+function receipt(lines){
+  $('receipt').replaceChildren(...lines.map(([k,v])=>{
+    const row=document.createElement('div'), t=document.createElement('dt'), d=document.createElement('dd');
+    t.textContent=k;d.textContent=v;row.append(t,d);return row;
+  }));
+}
+function screen(heading,message,items,cover=false){
+  $('last').hidden=cover || !last;
+  $('last').textContent=last || '';
+  $('art').hidden=!cover;
+  $('art').innerHTML=cover?picture():'';
+  $('heading').textContent=heading;
+  $('message').textContent=message;
+  $('keys').replaceChildren(...items.map(([label,go,kind])=>{
+    const btn=document.createElement('button');
+    btn.textContent=label;
+    btn.className='action '+(kind||'');
+    if(kind!=='back') {const icon=document.createElement('b');icon.textContent='›';icon.setAttribute('aria-hidden','true');btn.append(icon);}
+    btn.onclick=()=>{last=label;go();$('keys').firstElementChild?.focus({preventScroll:true});};
+    return btn;
+  }));
+  $('dialog').classList.remove('fade');void $('dialog').offsetWidth;$('dialog').classList.add('fade');
+}
+const home=()=>({orbit:plans,frame:rooms,spark:ages})[mode]();
+const menu=['В меню',home,'back'];
+function billing(status,amount){
+  receipt([['Счёт',state.counter?'#OR-'+state.counter:'—'],['Статус',status],['Сумма',amount?cash(amount):'—'],['Доступ',state.days?'До '+day(state.days):'Закрыт']]);
+}
+function plans(){
+  screen('Клуб монтажа','На какой срок открыть уроки? Оплата тестовая, без списаний.',[
+    ['30 дней · 4 900 ₸',()=>invoice(30,4900),'primary'],
+    ['90 дней · 11 900 ₸',()=>invoice(90,11900)],['Мой доступ',access]],true);
+}
+function invoice(days,amount){
+  state.counter++;
+  billing('Ждёт оплаты',amount);
+  const cancel=()=>{billing('Отменён',amount);screen('Счёт отменён','Срок доступа остался прежним.',[menu]);};
+  const success=()=>{
+    state.days+=days;billing('Оплачен · тест',amount);
+    screen('Доступ открыт','Тестовый платёж прошёл. Уроки доступны до '+day(state.days)+', 00:00 (UTC+5). Деньги не списаны.',
+      [['Открыть урок',lesson,'primary'],['Мой доступ',access],menu]);
+  };
+  const declined=()=>{
+    billing('Отказ банка',amount);
+    screen('Банк отклонил платёж','Срок доступа остался прежним. Попробуйте ещё раз с тем же счётом.',
+      [['Повторить оплату',success,'primary'],['Отменить счёт',cancel]]);
+  };
+  screen('Тестовый счёт #OR-'+state.counter,'Клуб монтажа · '+days+' дней\nК оплате '+cash(amount)+'\n\nВыберите результат платежа.',
+    [['Успешная оплата',success,'primary'],['Отказ банка',declined],['Отменить счёт',cancel,'back']]);
+}
+function access(){
+  if(!state.days)return screen('Доступ закрыт','Выберите тариф, чтобы открыть урок.',[['Выбрать тариф',plans,'primary']]);
+  screen('Подписка активна','Доступ до '+day(state.days)+', 00:00 (UTC+5).',[['Открыть урок',lesson,'primary'],['Продлить',plans]]);
+}
+function lesson(){
+  screen('01 · Склейка по движению','Обрежьте первый кадр в середине жеста. Начните второй с той же фазы движения. Посмотрите стык без звука и сдвиньте его на кадр для сравнения.',[['Мой доступ',access],menu]);
+}
+const studio=[['Sky','Портрет',8000,'Дневной свет'],['Ink','Подкаст',12000,'Два микрофона'],['Sand','Каталог',9500,'Тёплый фон']];
+function bookings(){
+  const b=state.list.at(-1);
+  receipt([['Броней',String(state.list.length)],['Зал',b?b.name:'—'],['Последняя запись',b?b.date+' · '+b.time:'—'],['Итого',cash(state.list.reduce((a,x)=>a+x.price,0))]]);
+}
+function rooms(){
+  screen('Что снимаем?','Сеанс длится один час. Время Алматы (UTC+5).',
+    [...studio.map(s=>[s[1]+' · '+cash(s[2]),()=>dates(s)]),['Мои брони',mine,'primary']],true);
+}
+function dates(s){
+  screen('Зал '+s[0],s[3]+' · '+cash(s[2])+' за час.\nВыберите день.',
+    [...[1,2,3,4].map(i=>[day(i),()=>hours(s,day(i))]),menu]);
+}
+function hours(s,date){
+  const free=['10:00','12:00','15:00','17:00'].filter(time=>!state.list.some(x=>x.name===s[0]&&x.date===date&&x.time===time));
+  screen(s[0]+' · '+date,free.length?'Выберите свободное время.':'Все часы заняты.',
+    [...free.map(time=>[time,()=>review(s,date,time)]),['Другая дата',()=>dates(s),'back'],menu]);
+}
+function review(s,date,time){
+  const summary='Зал '+s[0]+' · '+date+' · '+time+'\nОдин час · '+cash(s[2]);
+  function save(){
+    const id=++state.counter;
+    state.list.push({id,name:s[0],price:s[2],date,time});bookings();
+    screen('Бронь #FR-'+id+' оформлена',summary+'\nВремя занято в демо-расписании.',[['Мои брони',mine,'primary'],menu]);
+  }
+  screen('Проверьте бронь',summary,[['Подтвердить',save,'primary'],['Другое время',()=>hours(s,date)],menu]);
+}
+function mine(){
+  screen('Мои брони',state.list.length?'Выберите бронь для отмены.':'Активных броней нет.',
+    [...state.list.map(b=>[b.name+' · '+b.date+' · '+b.time,()=>{
+      screen('Отменить бронь #FR-'+b.id+'?',b.name+' · '+b.date+' · '+b.time,[['Да, отменить',()=>{
+        state.list=state.list.filter(x=>x.id!==b.id);bookings();
+        screen('Бронь отменена','Это время снова свободно.',[['Мои брони',mine],menu]);
+      },'primary'],['Оставить',mine]]);
+    }]),menu]);
+}
+const courses=[['7–9 лет','Scratch'],['10–12 лет','Робототехника'],['13–16 лет','Python']];
+function school(){
+  const s=state.trial;
+  receipt([['Заявка',s?'#SP-'+state.counter:'—'],['Курс',s?s.course:'—'],['Филиал',s?s.place:'—'],['Удобное время',s?s.time:'—']]);
+}
+function ages(){
+  screen('Подберём пробный урок','Выберите возрастную группу для примера.',
+    [...courses.map(c=>[c[0],()=>campus(c)]),['Моя заявка',requestCard,'primary']],true);
+}
+function campus(c){
+  screen('Рекомендуем '+c[1],'Где удобнее учиться?',
+    [...['Центр','Юг','Онлайн'].map(place=>[place,()=>timeSlots(c,place)]),menu]);
+}
+function timeSlots(c,place){
+  screen(c[1]+' · '+place,'Когда вам удобно прийти на занятие?',
+    [...['Будни после 16:00','Выходные до 13:00'].map(time=>[time,()=>trial(c,place,time)]),menu]);
+}
+function trial(c,place,time){
+  const summary=c[1]+' · '+c[0]+'\n'+place+' · '+time;
+  function submit(){
+    if(state.trial)return screen('Заявка уже есть','Отзовите предыдущую заявку, чтобы создать новую.',[['Моя заявка',requestCard],menu]);
+    state.trial={course:c[1],place,time,summary};state.counter++;school();
+    screen('Заявка #SP-'+state.counter+' принята',summary+'\nОжидает подтверждения в демо.',[['Моя заявка',requestCard,'primary'],menu]);
+  }
+  screen('Проверьте заявку',summary+'\nТочное время согласует администратор.',[['Оставить демо-заявку',submit,'primary'],['Изменить',ages]]);
+}
+function requestCard(){
+  if(!state.trial)return screen('Моя заявка','Активных заявок нет.',[menu]);
+  screen('Заявка #SP-'+state.counter,state.trial.summary+'\nОжидает подтверждения.',[['Отозвать заявку',()=>{
+    state.trial=null;school();screen('Заявка отозвана','Можно выбрать другой курс.',[menu]);
+  }],menu]);
+}
+function start(){
+  mode=Object.hasOwn(bots,location.hash.slice(1))?location.hash.slice(1):'orbit';
+  document.body.className=mode;
+  state={days:0,counter:0,list:[],trial:null};last='';
+  const [name,tag,h1,h2,intro]=bots[mode];
+  $('name').textContent=name;$('avatar').textContent=name[0];
+  $('tag').textContent=tag;$('title').innerHTML=h1+' <br><span>'+h2+'</span>';$('intro').textContent=intro;
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+mode?'page':'false'));
+  if(mode==='orbit')billing('Тариф не выбран',0);
+  if(mode==='frame')bookings();
+  if(mode==='spark')school();
+  home();
+}
+$('reset').onclick=start;
+window.addEventListener('hashchange',start);
+start();
+</script>
+</body>
+</html>
