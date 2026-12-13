@@ -220,7 +220,7 @@ function ages(){
     [...courses.map(c=>[c[0],()=>campus(c)]),['Моя заявка',requestCard,'primary']],true);
 }
 function campus(c){
-  screen('Рекомендуем '+c[1],'Где удобнее учиться?',
+  screen('Рекомендуем курс «'+c[1]+'»','Где удобнее учиться?',
     [...['Центр','Юг','Онлайн'].map(place=>[place,()=>timeSlots(c,place)]),menu]);
 }
 function timeSlots(c,place){
