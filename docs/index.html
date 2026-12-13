@@ -75,12 +75,23 @@ footer{gap:15px;font-size:13px;color:var(--quiet);padding:18px 0 24px;border-top
 @media(max-width:910px){main{gap:3%}article{padding-left:0}nav a{padding:8px 14px}h1{font-size:5.6vw}#intro{font-size:16px}.statehead{font-size:14px}#manager{padding:16px}#stage{padding:26px 12px}}
 @media(max-width:735px){header,main,footer{max-width:510px}header{flex-wrap:wrap;gap:14px;padding:12px 0 14px}.author{font-size:16px}nav{order:3;width:100%}nav a{flex:1;padding:8px 5px}.tag{font-size:10px}main{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:20px 0}article{display:contents}.copy{order:1}#stage{order:2;border-radius:22px;min-height:0;padding:19px 9px}#manager{order:3;margin:0;max-width:none}h1{margin:9px 0 12px;font-size:clamp(32px,8.5vw,45px)}h1 br{display:none}#intro{font-size:15px}#dialog{min-height:0;padding:11px}.chat{border-width:4px;border-radius:24px}.action{font-size:14px}footer{align-items:flex-start;flex-direction:column;gap:5px}.top{padding:10px 13px}.note{padding:11px 13px}.chatfoot{padding:0 8px 9px}#art svg{max-height:104px;object-fit:cover}#art{background:var(--deep)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.qarvi{--accent:#1759b9;--soft:#e1efff;--mid:#96ceff;--deep:#102e68}
+body.dublio{--accent:#a12663;--soft:#ffe3f0;--mid:#f5abcd;--deep:#55183f}
+nav a:nth-child(4) .dot{background:#5a9df9}
+nav a:nth-child(5) .dot{background:#ed75ac}
+nav a{padding-inline:14px}
+#keys.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+#keys.compact .back{grid-column:1/-1}
+@media(max-width:1020px){nav a{padding-inline:9px;gap:5px}.author{font-size:16px}}
+@media(max-width:860px){nav a{padding-inline:7px}.github{font-size:13px}header{gap:7px}}
+@media(max-width:735px){nav a{gap:4px;padding:10px 2px;font-size:13px}header{gap:12px}nav .dot{height:6px;width:6px}nav{gap:1px}}
+@media(max-width:385px){nav .dot{display:none}nav a{font-size:12px}#manager{padding-inline:12px}}
 </style>
 </head>
 <body>
 <header>
 <div class="author"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#1a1c24"/><path d="M26 9H15a5 5 0 0 0 0 10h6a4 4 0 0 1 0 8H10" stroke="#fff" stroke-width="4" fill="none"/><circle cx="26" cy="9" r="3" fill="#b9ff6a"/></svg>Саламат Серик</div>
-<nav aria-label="Выбрать бота"><a href="#orbit"><i class="dot"></i>Orbit</a><a href="#frame"><i class="dot"></i>Frame</a><a href="#spark"><i class="dot"></i>Spark</a></nav>
+<nav aria-label="Выбрать бота"><a href="#orbit"><i class="dot"></i>Orbit</a><a href="#frame"><i class="dot"></i>Frame</a><a href="#spark"><i class="dot"></i>Spark</a><a href="#qarvi"><i class="dot"></i>Qarvi</a><a href="#dublio"><i class="dot"></i>Dublio</a></nav>
 <a class="github" href="https://github.com/SerikSalamat/telegram-bot-portfolio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
 </header>
 <main>
@@ -99,11 +110,15 @@ footer{gap:15px;font-size:13px;color:var(--quiet);padding:18px 0 24px;border-top
 'use strict';
 const $ = id => document.getElementById(id);
 const bots = {
+ qarvi:['Qarvi','04 / Зимний прокат','Прокат','снаряжения','Соберите лыжный комплект для себя и сноуборд для друга. Бот уточнит рост и размер ботинок каждого, затем посчитает общую стоимость проката.'],
+ dublio:['Dublio','05 / Видеостудия','Смета на','подкаст','Сравните стоимость записи в студии и на выезде. Бот отдельно покажет расходы на камеры и монтаж, а продюсер получит параметры съёмки.'],
  orbit:['Orbit','01 / Клуб монтажа','Оплата','подписки','Выберите тариф и проверьте, как бот открывает урок после оплаты. Попробуйте также отказ банка и повторный платёж.'],
  frame:['Frame','02 / Фотостудия','Бронирование','студии','Выберите зал, день и свободный час. После подтверждения время исчезнет из расписания. Отмените бронь, чтобы вернуть его.'],
  spark:['Spark','03 / Школа программирования','Запись на','пробный урок','Подберите курс по возрасту, затем выберите филиал и время. Администратор получит готовую заявку для согласования занятия.']
 };
 const art = {
+ qarvi:'<g transform="translate(0 1)"><path d="M49 100 106 29 141 78 185 34 268 100Z" fill="#85bbff"/><path d="m78 64 28-35 24 33-14-5-8 9-7-12zM159 61l26-27 36 28-29-7-7 7-10-10z" fill="#fff"/><path d="M42 100Q110 65 169 89Q226 63 280 96L276 100Z" fill="#d5efff"/></g><g transform="rotate(24 157 60)"><rect x="132" y="4" rx="10" width="19" height="111" fill="#caff52"/><rect x="159" y="4" rx="10" width="19" height="111" fill="#caff52"/><path d="M132 26h19m8 0h19M132 91h19m8 0h19" stroke="#0c62dc" stroke-width="6"/><g fill="#112b59"><rect x="135.5" y="41" width="12" height="16" rx="4"/><rect x="162.5" y="41" width="12" height="16" rx="4"/><rect x="135.5" y="66" width="12" height="10" rx="3"/><rect x="162.5" y="66" width="12" height="10" rx="3"/></g></g><circle cx="239" cy="29" r="12" fill="#feec96"/>',
+ dublio:'<g stroke="#ff93cb" stroke-width="6" stroke-linecap="round"><path d="M66 51v9M78 36v38M90 24v58M102 39v27M114 47v10M210 48v15M222 33v46M234 21v65M246 41v31M258 50v9"/></g><g stroke="#ffd672" fill="none" stroke-width="7" stroke-linecap="round"><path d="M131 51a32 32 0 0 0 64 0M163 85v19M140 105h46"/></g><rect x="141" y="7" width="44" height="66" rx="22" fill="#ffda8b"/><rect x="147" y="12" width="32" height="56" rx="16" fill="#fa9666"/><path d="M142 27h14M142 37h14M142 47h14M184 27h-14M184 37h-14M184 47h-14" fill="none" stroke="#7c235c" stroke-width="4" stroke-linecap="round"/><circle cx="163" cy="57" r="4" fill="#70204e"/>',
  orbit:'<g transform="rotate(-12 165 60)"><rect x="91" y="17" width="151" height="94" rx="14" fill="#110843" opacity=".55"/><rect x="91" y="12" width="151" height="94" rx="14" fill="#e5dcff"/><path d="M130 106Q170 16 242 34V92Q242 106 228 106Z" fill="#b09aff"/><path d="M162 106Q199 49 242 55V92Q242 106 228 106Z" fill="#8059fa"/><rect x="106" y="32" width="24" height="18" rx="5" fill="#7451cc"/><path d="M109 41H127M118 34V49" stroke="#e5dcff"/><text x="105" y="88" font-size="20" font-weight="700" fill="#322276">Orbit</text></g><g transform="translate(227 74)"><circle r="25" fill="#ceff81"/><path d="m-11 -1 8 8 15-16" fill="none" stroke="#233514" stroke-linecap="round" stroke-width="5"/></g>',
  frame:'<g transform="rotate(8 163 58)"><rect x="94" y="29" width="140" height="79" rx="14" fill="#2f1924"/><rect x="94" y="25" width="140" height="78" rx="14" fill="#fe9c67"/><path d="M124 26L132 13H178L187 26Z" fill="#ffe2c3"/><rect x="94" y="43" width="140" height="42" fill="#ffdfb4"/><rect x="107" y="18" width="14" height="8" rx="2" fill="#fff2de"/><circle cx="162" cy="62" r="38" fill="#341b28"/><circle cx="162" cy="62" r="31" fill="#a95336"/><circle cx="162" cy="62" r="26" fill="#231c30"/><circle cx="155" cy="56" r="12" fill="#675b9b"/><circle cx="149" cy="52" r="5" fill="#fff"/><rect x="205" y="31" width="18" height="8" rx="2" fill="#361d26"/></g>',
  spark:'<g transform="rotate(-8 162 60)"><rect x="104" y="17" width="120" height="90" rx="19" fill="#052c2e"/><rect x="104" y="10" width="120" height="92" rx="19" fill="#a4ffde"/><rect x="114" y="27" width="100" height="47" rx="14" fill="#103f43"/><g fill="#cbff65"><rect x="136" y="39" width="11" height="22" rx="6"/><rect x="181" y="39" width="11" height="22" rx="6"/></g><path d="M153 82Q164 95 175 82" fill="none" stroke="#13634f" stroke-linecap="round" stroke-width="4"/><path d="M84 32L67 48L84 64M243 45L260 61L243 77" stroke="#cdff66" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
@@ -124,6 +139,7 @@ function receipt(lines){
   }));
 }
 function screen(heading,message,items,cover=false){
+  $('keys').classList.remove('compact');
   $('last').hidden=cover || !last;
   $('last').textContent=last || '';
   $('art').hidden=!cover;
@@ -140,7 +156,7 @@ function screen(heading,message,items,cover=false){
   }));
   $('dialog').classList.remove('fade');void $('dialog').offsetWidth;$('dialog').classList.add('fade');
 }
-const home=()=>({orbit:plans,frame:rooms,spark:ages})[mode]();
+const home=()=>({orbit:plans,frame:rooms,spark:ages,qarvi:estimates,dublio:estimates})[mode]();
 const menu=['В меню',home,'back'];
 function billing(status,amount){
   receipt([['Счёт',state.counter?'#OR-'+state.counter:'—'],['Статус',status],['Сумма',amount?cash(amount):'—'],['Доступ',state.days?'До '+day(state.days):'Закрыт']]);
@@ -242,6 +258,90 @@ function requestCard(){
     state.trial=null;school();screen('Заявка отозвана','Можно выбрать другой курс.',[menu]);
   }],menu]);
 }
+
+// Both estimate flows use the same review, back, submit and withdrawal controls.
+function rentalFields(a){
+  const list=[['На сколько человек?',['Один','Двое']]];
+  for(let person=1;person<=1+(a[0]||0);person++){
+    const label='Участник '+person+' · ';
+    list.push([label+'снаряжение',['Лыжи · 7 000 ₸/сутки','Сноуборд · 9 000 ₸/сутки']],
+      [label+'примерный рост',Array.from({length:10},(_,i)=>(150+i*5)+' см')],
+      [label+'размер ботинок EU',Array.from({length:10},(_,i)=>String(i+36))]);
+  }
+  return [...list,['На сколько дней?',['1 день','2 дня','3 дня']]];
+}
+function podcastFields(){
+  return [
+    ['Где записываем?',['Студия','Выезд · +10 000 ₸']],
+    ['Сколько человек в кадре?',['1','2','3','4'],'Учитывайте ведущего.'],
+    ['Сколько камер?',['1 · включена','2 · +5 000 ₸/ч','3 · +10 000 ₸/ч']],
+    ['Сколько времени займёт запись?',['1 час','2 часа','3 часа']],
+    ['Нужен монтаж?',['Только исходники','Монтаж · +12 000 ₸/ч']]
+  ];
+}
+function rentalQuote(a,date){
+  let rate=0;
+  const details=[];
+  for(let i=0;i<=a[0];i++){
+    const [gear,h,size]=a.slice(1+i*3,4+i*3);
+    rate+=gear?9000:7000;
+    details.push(['Участник '+(i+1),(gear?'Сноуборд':'Лыжи')+' · '+(150+5*h)+' см · EU '+(size+36)]);
+  }
+  const days=a.at(-1)+1;
+  return [...details,['Начало',date],['Прокат',days+(days===1?' день':' дня')+' × '+cash(rate)],['Итого',cash(rate*days)]];
+}
+function podcastQuote(a,date){
+  const [away,people,cams,length,mix]=a,h=length+1;
+  const fees=[['Запись',18000*h],['Доп. камеры',5000*h*cams],['Монтаж',12000*h*mix],['Выезд',10000*away]];
+  return [['Съёмка',(away?'Выезд':'Студия')+' · '+date+' · '+h+' ч'],['В кадре',String(people+1)],['Камер',String(cams+1)],
+    ...fees.filter(x=>x[1]).map(([k,n])=>[k,cash(n)]),['Итого',cash(fees.reduce((s,x)=>s+x[1],0))]];
+}
+function orderStatus(){
+  const request=state.request;
+  receipt(request?[['Заявка',request.id],...request.rows]:[['Заявка','Пока нет'],[mode==='qarvi'?'Начало проката':'Дата съёмки','—'],['Итого','—']]);
+}
+function estimates(){
+  const isGear=mode==='qarvi';
+  screen(isGear?'Прокат на склоне':'Запись подкаста',
+    isGear?'Соберите комплект для одного или двоих. Наличие уточнит менеджер.':'Час записи с одной камерой стоит 18 000 ₸. Проверьте, как меняется смета.',
+    [['Начать расчёт',()=>wizard([]),'primary'],['Моя заявка',currentRequest]],true);
+}
+function wizard(a){
+  const fields=mode==='qarvi'?rentalFields(a):podcastFields();
+  const back=['Назад',()=>a.length?wizard(a.slice(0,-1)):estimates(),'back'];
+  if(a.length===fields.length){
+    screen('Выберите дату','Точное время согласует менеджер.',
+      [...[1,2,3,4].map(n=>[day(n),()=>estimateReview(a,day(n))]),back]);
+    return;
+  }
+  const [title,options,note]=fields[a.length];
+  screen(title,note||'Выберите один вариант.',
+    [...options.map((s,i)=>[s,()=>wizard([...a,i])]),back]);
+  $('keys').classList.toggle('compact',options.length>6);
+}
+function briefText(rows){
+  return rows.map(([k,v])=>k+' · '+v).join('\n');
+}
+function estimateReview(a,date){
+  const rows=mode==='qarvi'?rentalQuote(a,date):podcastQuote(a,date);
+  function submit(){
+    if(state.request)return screen('Заявка уже есть','Отзовите предыдущую заявку, чтобы создать другую.',[['Моя заявка',currentRequest],menu]);
+    state.request={id:'#'+(mode==='qarvi'?'QR':'DB')+'-'+(++state.counter),rows};
+    orderStatus();
+    screen('Заявка '+state.request.id+' принята',briefText(rows)+'\nОжидает подтверждения в демо.',
+      [['Моя заявка',currentRequest,'primary'],menu]);
+  }
+  screen('Проверьте расчёт',briefText(rows),[['Оставить демо-заявку',submit,'primary'],
+    ['Изменить дату',()=>wizard(a)],['Пересчитать',()=>wizard([])],menu]);
+}
+function currentRequest(){
+  if(!state.request)return screen('Моя заявка','Активных заявок нет.',[menu]);
+  screen('Заявка '+state.request.id,briefText(state.request.rows),[['Отозвать заявку',()=>{
+    state.request=null;orderStatus();
+    screen('Заявка отозвана','Можно сделать новый расчёт.',[['Начать расчёт',()=>wizard([]),'primary'],menu]);
+  }],menu]);
+}
+
 function start(){
   mode=Object.hasOwn(bots,location.hash.slice(1))?location.hash.slice(1):'orbit';
   document.body.className=mode;
@@ -253,6 +353,7 @@ function start(){
   if(mode==='orbit')billing('Тариф не выбран',0);
   if(mode==='frame')bookings();
   if(mode==='spark')school();
+  if(mode==='qarvi'||mode==='dublio')orderStatus();
   home();
 }
 $('reset').onclick=start;

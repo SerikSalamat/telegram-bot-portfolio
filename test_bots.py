@@ -2,6 +2,8 @@ import sqlite3
 import unittest
 from datetime import date, timedelta
 
+import dublio
+import qarvi
 import frame
 import orbit
 import spark
@@ -97,6 +99,49 @@ class DemoTests(unittest.TestCase):
     def test_untrusted_callback_values(self):
         for bot in BOTS.values():
             for data in ["", "age:", "plan:-1", "book:sky:2031-01-01:99", "apply:zzz", "pay:'"]:
+                self.assertIn("устарела", self.tap(bot, data).text)
+
+    def test_two_riders_share_one_order(self):
+        # Skis, 170 cm, EU 40 and snowboard, 180 cm, EU 43. Two days.
+        view = self.choose(qarvi, 0, 1, 0, 4, 4, 1, 6, 7, 1, 0)
+        self.assertIn("Лыжи · 170 см · EU 40", view.text)
+        self.assertIn("Сноуборд · 180 см · EU 43", view.text)
+        self.assertIn("Итого 32 000 ₸", view.text)
+        self.assertIn("нет", qarvi.admin(self.db, DAY).text)
+        self.tap(qarvi, view.buttons[0][1])
+        self.assertIn("32 000 ₸", qarvi.admin(self.db, DAY).text)
+
+    def test_single_rider_and_back(self):
+        step = self.choose(qarvi, 0, 1)
+        previous = self.tap(qarvi, step.buttons[-1][1])
+        self.assertIn("сколько человек", previous.text)
+        review = self.choose(qarvi, 0, 0, 1, 9, 9, 2, 3)
+        self.assertIn("27 000 ₸", review.text)
+        self.assertIn("195 см · EU 45", review.text)
+        self.assertIn("4 янв", review.text)
+
+    def test_itemized_estimate_and_flat_trip_fee(self):
+        review = self.choose(dublio, 0, 1, 2, 1, 1, 1, 0)
+        self.assertIn("Выезд · 10 000 ₸", review.text)
+        self.assertIn("Монтаж · 24 000 ₸", review.text)
+        self.assertIn("Итого 80 000 ₸", review.text)
+        self.assertIn("Итого 18 000 ₸", self.choose(dublio, 0, 0, 1, 0, 0, 0, 0).text)
+
+    def test_request_ownership_and_duplicate(self):
+        for bot, path in [(qarvi, "00000"), (dublio, "10111")]:
+            save = f"save:{path}:2031-01-01"
+            self.assertIn("Демо-заявка", self.tap(bot, save).text)
+            self.assertIn("уже", self.tap(bot, save).text)
+            drop = self.tap(bot, "mine").buttons[0][1]
+            self.tap(bot, drop, 2)
+            self.assertIn("Итого", self.tap(bot, "mine").text)
+            self.tap(bot, drop)
+            self.assertIn("нет", self.tap(bot, "mine").text)
+
+    def test_invalid_quote_and_stale_buttons(self):
+        for bot in (qarvi, dublio):
+            for data in ("pick:9", "save:0:2031-01-01", "save:00000:2030-12-31",
+                         "review:99999:2031-01-01", "pick:-123", "pick:0000000000"):
                 self.assertIn("устарела", self.tap(bot, data).text)
 
     def test_admin_is_private(self):

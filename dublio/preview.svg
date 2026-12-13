@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 398" width="1100" height="398" role="img" aria-labelledby="title">
+<title id="title">Dublio · Съёмка на выезде · Смета на 80 000 ₸</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.65"><stop stop-color="#55183f"/><stop offset="1" stop-color="#a12663"/></linearGradient>
+  <clipPath id="bounds"><rect width="1100" height="398" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#bounds)" font-family="Segoe UI,Arial,sans-serif">
+<rect width="1100" height="398" rx="30" fill="url(#bg)"/>
+<g fill="none" stroke="#f5abcd" opacity=".28" transform="rotate(-23 367 188)">
+  <ellipse cx="367" cy="188" rx="355" ry="129"/>
+  <ellipse cx="367" cy="188" rx="397" ry="162"/>
+  <ellipse cx="367" cy="188" rx="439" ry="195"/>
+</g>
+<circle cx="52" cy="53" r="7" fill="#f5abcd"/>
+<text x="73" y="60" fill="white" font-size="19" letter-spacing="3" font-weight="bold">05  /  ПОДКАСТЫ</text>
+<text x="40" y="163" font-size="93" font-weight="bold" letter-spacing="-4" fill="white">Dublio</text>
+<g transform="translate(-18 183) scale(1.6)"><g stroke="#ff93cb" stroke-width="6" stroke-linecap="round"><path d="M66 51v9M78 36v38M90 24v58M102 39v27M114 47v10M210 48v15M222 33v46M234 21v65M246 41v31M258 50v9"/></g><g stroke="#ffd672" fill="none" stroke-width="7" stroke-linecap="round"><path d="M131 51a32 32 0 0 0 64 0M163 85v19M140 105h46"/></g><rect x="141" y="7" width="44" height="66" rx="22" fill="#ffda8b"/><rect x="147" y="12" width="32" height="56" rx="16" fill="#fa9666"/><path d="M142 27h14M142 37h14M142 47h14M184 27h-14M184 37h-14M184 47h-14" fill="none" stroke="#7c235c" stroke-width="4" stroke-linecap="round"/><circle cx="163" cy="57" r="4" fill="#70204e"/></g>
+<g stroke="white" stroke-width="3.5" stroke-linecap="round"><path d="M398 108v30m-15-15h30M55 276v16m-8-8h16"/></g>
+<g transform="translate(505 26)">
+<rect width="554" height="350" y="5" rx="24" fill="#121421" opacity=".18"/>
+<rect width="554" height="346" rx="23" fill="#f2f3f7"/>
+<g transform="translate(20 18)">
+<rect width="409" height="82" rx="16" fill="white"/>
+<text x="21" y="34" font-size="26" font-weight="bold" fill="#181a23">Съёмка на выезде</text>
+<text x="21" y="63" font-size="22" fill="#525667">2 часа · 2 камеры · монтаж</text>
+<rect x="215" y="96" width="298" height="52" rx="20" fill="#a12663"/>
+<text x="364" y="130" text-anchor="middle" fill="white" font-size="23" font-weight="600">Рассчитать смету</text>
+<rect y="162" width="438" height="87" rx="16" fill="#fff"/>
+<circle cx="31" cy="193" r="13" fill="#a12663"/><path d="M25 193l4 4 8-9" stroke="white" fill="none" stroke-width="3"/>
+<text x="55" y="201" font-size="25" font-weight="bold" fill="#181a23">Смета на 80 000 ₸</text>
+<text x="20" y="232" font-size="22" fill="#525667">Выезд и монтаж включены</text>
+<rect y="256" width="438" height="55" rx="14" fill="#ffe3f0"/>
+<text x="219" y="292" text-anchor="middle" fill="#55183f" font-size="23" font-weight="bold">Оставить заявку</text>
+</g></g></g></svg>

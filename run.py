@@ -1,4 +1,4 @@
-"""Run any of the three demos locally or as a private Telegram chat."""
+"""Run any demo locally or as a private Telegram chat."""
 import argparse
 import json
 import os
@@ -8,12 +8,14 @@ from contextlib import closing
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+import dublio
 import frame
 import orbit
+import qarvi
 import spark
 from common import HOME, Screen, local_day
 
-BOTS = {"orbit": orbit, "frame": frame, "spark": spark}
+BOTS = {bot.NAME.lower(): bot for bot in (orbit, frame, spark, qarvi, dublio)}
 
 
 def route(bot, db, uid, action, admin_id=None):

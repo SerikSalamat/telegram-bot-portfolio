@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 398" width="1100" height="398" role="img" aria-labelledby="title">
+<title id="title">Qarvi · Лыжи и сноуборд · Заявка на прокат</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.65"><stop stop-color="#102e68"/><stop offset="1" stop-color="#1759b9"/></linearGradient>
+  <clipPath id="bounds"><rect width="1100" height="398" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#bounds)" font-family="Segoe UI,Arial,sans-serif">
+<rect width="1100" height="398" rx="30" fill="url(#bg)"/>
+<g fill="none" stroke="#96ceff" opacity=".28" transform="rotate(-23 367 188)">
+  <ellipse cx="367" cy="188" rx="355" ry="129"/>
+  <ellipse cx="367" cy="188" rx="397" ry="162"/>
+  <ellipse cx="367" cy="188" rx="439" ry="195"/>
+</g>
+<circle cx="52" cy="53" r="7" fill="#96ceff"/>
+<text x="73" y="60" fill="white" font-size="19" letter-spacing="3" font-weight="bold">04  /  ПРОКАТ</text>
+<text x="40" y="163" font-size="93" font-weight="bold" letter-spacing="-4" fill="white">Qarvi</text>
+<g transform="translate(-18 183) scale(1.6)"><g transform="translate(0 1)"><path d="M49 100 106 29 141 78 185 34 268 100Z" fill="#85bbff"/><path d="m78 64 28-35 24 33-14-5-8 9-7-12zM159 61l26-27 36 28-29-7-7 7-10-10z" fill="#fff"/><path d="M42 100Q110 65 169 89Q226 63 280 96L276 100Z" fill="#d5efff"/></g><g transform="rotate(24 157 60)"><rect x="132" y="4" rx="10" width="19" height="111" fill="#caff52"/><rect x="159" y="4" rx="10" width="19" height="111" fill="#caff52"/><path d="M132 26h19m8 0h19M132 91h19m8 0h19" stroke="#0c62dc" stroke-width="6"/><g fill="#112b59"><rect x="135.5" y="41" width="12" height="16" rx="4"/><rect x="162.5" y="41" width="12" height="16" rx="4"/><rect x="135.5" y="66" width="12" height="10" rx="3"/><rect x="162.5" y="66" width="12" height="10" rx="3"/></g></g><circle cx="239" cy="29" r="12" fill="#feec96"/></g>
+<g stroke="white" stroke-width="3.5" stroke-linecap="round"><path d="M398 108v30m-15-15h30M55 276v16m-8-8h16"/></g>
+<g transform="translate(505 26)">
+<rect width="554" height="350" y="5" rx="24" fill="#121421" opacity=".18"/>
+<rect width="554" height="346" rx="23" fill="#f2f3f7"/>
+<g transform="translate(20 18)">
+<rect width="409" height="82" rx="16" fill="white"/>
+<text x="21" y="34" font-size="26" font-weight="bold" fill="#181a23">Лыжи и сноуборд</text>
+<text x="21" y="63" font-size="22" fill="#525667">Два участника · 2 дня</text>
+<rect x="215" y="96" width="298" height="52" rx="20" fill="#1759b9"/>
+<text x="364" y="130" text-anchor="middle" fill="white" font-size="23" font-weight="600">Оставить заявку</text>
+<rect y="162" width="438" height="87" rx="16" fill="#fff"/>
+<circle cx="31" cy="193" r="13" fill="#1759b9"/><path d="M25 193l4 4 8-9" stroke="white" fill="none" stroke-width="3"/>
+<text x="55" y="201" font-size="25" font-weight="bold" fill="#181a23">Заявка на прокат</text>
+<text x="20" y="232" font-size="22" fill="#525667">Два комплекта · 32 000 ₸</text>
+<rect y="256" width="438" height="55" rx="14" fill="#e1efff"/>
+<text x="219" y="292" text-anchor="middle" fill="#102e68" font-size="23" font-weight="bold">Моя заявка</text>
+</g></g></g></svg>
