@@ -102,6 +102,36 @@ main{display:flex;flex-direction:column;gap:13px;margin:14px 0 18px}.pitch{min-h
 @media(min-width:1001px){.pitchNote{padding-top:247px}}
 @media(max-width:390px){html[lang=kk] .roles button{font-size:12px;padding-inline:4px;gap:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Memberships */
+.roles button{padding-inline:15px}
+.dues{display:grid;grid-template-columns:1.27fr 1fr 1fr;gap:7px;margin:15px 0 12px}
+.dues>div{padding:10px 12px;border-radius:14px;background:var(--pale);color:var(--green);font-weight:620;font-size:12px}
+.dues strong{display:block;font-size:21px;letter-spacing:-.65px;line-height:1.35;white-space:nowrap}
+.dues>div:first-child{background:var(--night);color:white}.dues>div:first-child strong{color:var(--grass)}
+.dues>div:last-child,.late.hot{background:#ffeae7;color:#9c3025}
+.ledger button{display:flex;align-items:center;gap:8px;min-height:56px;text-align:left;width:100%;border-top:1px solid #e9eee7;padding:7px 0 7px 3px}
+.ledger button:hover{background:#f7f9f6}.ledger .ic{color:#627569;width:15px}
+.ledger b{flex:1;font-size:14px;letter-spacing:-.25px;white-space:nowrap}
+.ledger small{display:block;font-size:11px;font-weight:530;letter-spacing:0;color:var(--muted)}
+.ledger strong{font-size:14px;white-space:nowrap}
+.late{border-radius:8px;padding:5px 9px;background:#edf1f4;color:#415b70;font-size:12px;font-weight:670;text-align:center;display:inline-block}
+.late.warn{background:#fff0cd;color:#8e5002}.late.ok{background:#ddf5e6;color:#106043}
+.billbar,.runbar,.limits{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.billbar .filter,.limits .filter{margin:0;gap:3px}
+.billbar{margin:6px 0 9px}.limits{margin:11px 0 7px;font-size:13px;color:var(--muted)}
+.billbar .filter button,.limits .filter button{padding:7px 10px;font-size:12px}
+.limits .filter button{min-width:37px}
+.mailbox{background:#edf6ed;border-radius:16px;margin:12px 0 0;padding:14px 15px;line-height:1.4;font-size:13px;color:var(--night)}
+.mailbox p{margin:6px 0 7px}.mailbox .inline{gap:7px;font-size:14px;font-weight:690}.mailbox .ic{height:17px;width:17px}
+.runbar button,.billbar>button,.readnote{font-size:12px;font-weight:660;min-height:34px;border-radius:9px;padding:6px 10px;color:var(--green);background:white;border:1px solid #c6d8ce}
+.runbar button:last-child{background:var(--night);border-color:var(--night);color:white}
+.readnote{border:0;background:none;padding:0;display:flex;align-items:center;gap:5px;text-align:left}
+.mailbox .readnote{margin:-6px 0 5px}.mailbox .readnote:hover{text-decoration:underline}.readnote .ic{width:15px}
+.ledger .silent small{color:#994035}.history{margin:12px 0;font-size:13px}.history p{margin:4px 0;color:var(--muted)}
+@media(max-width:1000px){.roles button{padding-inline:9px;gap:5px}.dues>div{padding:9px}.dues strong{font-size:18px}}
+@media(max-width:490px),(min-width:791px) and (max-width:950px){.roles button{font-size:13px;padding-inline:6px}.roles .ic,.roles .count{display:none}.dues{gap:5px}.dues>div{padding:9px 7px;font-size:11px}.dues strong{font-size:17px}.ledger button{gap:5px}.ledger b,.ledger strong{font-size:13px}.late{font-size:11px;padding:5px 6px}.ledger .ic{width:12px}.mailbox{padding:12px}.billbar .filter button{padding-inline:8px}}
+@media(max-width:370px){.dues strong{font-size:15px}.dues>div{font-size:10px;padding:8px 5px}.roles button,html[lang=kk] .roles button{font-size:11px;padding-inline:2px}.ledger b,.ledger strong,.runbar button{font-size:12px}.ledger .ic{display:none}.limits{font-size:12px}.runbar button{padding:6px}.mailbox{padding:10px}}
 </style>
 </head>
 <body>
@@ -171,6 +201,7 @@ main{display:flex;flex-direction:column;gap:13px;margin:14px 0 18px}.pitch{min-h
 'use strict';
 const $=id=>document.getElementById(id);
 const symbols={
+  wallet:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',
   person:'<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   team:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-15a3 3 0 0 1 0 6m2 3q4 1 4 6"/>',
   chat:'<path d="M5 18 3 22l6-2h8q5 0 5-5V8q0-5-5-5H7Q2 3 2 8v6q0 3 3 4Z"/><path d="M7 10h.3M12 10h.3M17 10h.3"/>',
@@ -235,11 +266,114 @@ const msg=(ic,h,b)=>'<div class="msg"><div class="inline">'+icon(ic)+h+'</div>'+
 const row=(a,b)=>'<div class="row">'+a+b+'</div>';
 const summary=r=>'<dl class="summary">'+line(L('Год рождения','Туған жылы'),r.year)+line(L('Группа','Топ'),teamLabel(r.year))+line(L('Опыт','Тәжірибесі'),levels()[r.level])+line(L('Тренировка','Жаттығу'),dateLabel(r.slot.date,false)+' · '+r.slot.time)+'</dl>';
 const progress=i=>'<div class="step"><div class="meter">'+[1,2,3,4].map(n=>'<i class="'+(i>=n?'filled':'')+'"></i>').join('')+'</div>'+L('Шаг '+i+' из 4','4 қадамның '+i+'-қадамы')+'</div>';
+
+// A local clock and fictitious membership records. No storage or messaging API.
+const paymentHash=()=>typeof location!=='undefined'&&location.hash==='#payments';
+const initialBook=()=>({day:0,limit:14,filter:'all',detail:null,checked:false,recent:[],rows:[
+ {id:17,team:'U11',due:-15,amount:24000,log:[-14,-7]},
+ {id:24,team:'U9',due:-4,amount:20000,log:[-3]},
+ {id:32,team:'U13',due:-1,amount:22000,log:[],muted:true},
+ {id:46,team:'U9',due:0,amount:20000,log:[]},
+ {id:58,team:'U11',due:-3,amount:24000,log:[],paid:-4}
+]});
+let book=initialBook(),billing=paymentHash();
+const settled=x=>x.paid!=null;
+const overdue=x=>settled(x)?0:Math.max(0,book.day-x.due);
+const critical=x=>overdue(x)>=book.limit;
+const cash=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
+const dateAt=d=>dateLabel(dayString(d),false);
+const dueBill=id=>book.rows.find(x=>x.id===Number(id));
+const paymentsEligible=x=>!settled(x)&&!x.muted;
+function checkDay(){
+ book.checked=true;
+ book.recent=[];
+ for(const x of book.rows){
+  if(!paymentsEligible(x)||!overdue(x)||(overdue(x)-1)%7!==0||x.log.includes(book.day))continue;
+  x.log.push(book.day);
+  book.recent.push(x.id);
+ }
+}
+function openBook(on){
+ billing=on;book.detail=null;
+ if(on&&!book.checked)checkDay();
+ if(typeof history!=='undefined'&&location.protocol!=='file:'&&paymentHash()!==on){
+  try{history.replaceState(null,'',location.pathname+location.search+(on?'#payments':''))}catch{}
+ }
+}
+if(billing)checkDay();
+if(typeof window!=='undefined')window.addEventListener('hashchange',()=>{openBook(paymentHash());render()});
+function bookAction(key,arg,n){
+ if(key==='billing'){openBook(true);return}
+ if(key==='role'&&billing)openBook(false);
+ if(key==='clear'){book=initialBook();if(billing)checkDay();return}
+ if(!billing)return;
+ if(key==='advance'||key==='scan'){
+  if(key==='advance')book.day++;
+  checkDay();
+ }
+ if(key==='limit'&&[7,14,30].includes(n))book.limit=n;
+ if(key==='show'&&['all','late','hot'].includes(arg))book.filter=arg;
+ if(key==='bill'&&dueBill(n))book.detail=n;
+ if(key==='bills')book.detail=null;
+ const x=dueBill(book.detail);
+ if(key==='pay'&&x&&!settled(x)){
+  $('question').textContent=L('Отметить оплату '+cash(x.amount)+' по счёту № '+x.id+' в демо?','Демода № '+x.id+' шот бойынша '+cash(x.amount)+' төлемін белгілейсіз бе?');
+  $('answers').innerHTML=button('settle:'+x.id,L('Да, оплачено','Иә, төленді'),'primary','check')+button('stay',L('Назад','Артқа'),'secondary','');
+  $('ask').showModal()
+ }
+ if(key==='settle'&&x&&x.id===n&&!settled(x)){
+  $('ask').close();x.paid=book.day;book.filter='all'
+ }
+}
+function billingHead(){
+ $('title').innerHTML=L('Оплаты<em>групп</em>','Топтардың<em>төлемдері</em>');
+ $('teaser').textContent=L('Выберите счёт, чтобы увидеть сообщение родителю. Отметьте оплату и перейдите на следующий день — напоминания по этому счёту прекратятся.','Ата-анаға арналған хабарламаны көру үшін шотты таңдаңыз. Төлемді белгілеп, келесі күнге өтіңіз. Осы шот бойынша ескертулер тоқтайды.');
+ $('top').innerHTML='<div class="bot"><span class="avatar">'+icon('wallet')+'</span><div><strong>'+L('Оплата абонементов','Абонемент төлемдері')+'</strong><small>'+L('Администратор','Әкімші')+' · '+dateAt(book.day)+'</small></div></div><span class="pill">ДЕМО</span>';
+ $('disclaimer').innerHTML=icon('shield')+L('Вымышленные счета. Реальной отправки сообщений нет.','Ойдан шығарылған шоттар. Хабарламалар жіберілмейді.');
+ document.body.classList.toggle('firstoff',true)
+}
+const statusBill=x=>'<span class="late '+(settled(x)?'ok':critical(x)?'hot':overdue(x)?'warn':'')+'">'+
+ (settled(x)?L('Оплачено','Төленді'):overdue(x)?L('Просрочка ','Кешігу ')+overdue(x)+L(' дн.',' күн'):L('Срок сегодня','Бүгін төлеу'))+'</span>';
+function billCard(x){
+ const balance=settled(x)?0:x.amount;
+ const next=x.due+1+7*Math.max(0,Math.ceil((book.day-x.due)/7));
+ const why=settled(x)?L('Оплата учтена. Напоминания по этому счёту остановлены.','Төлем тіркелді. Осы шот бойынша ескертулер тоқтады.'):x.muted?L('Нет согласия на сообщения. Автоматическая отправка отключена.','Хабарлама алуға келісім жоқ. Автоматты жіберу өшірілген.'):L('Следующее напоминание, если оплата не поступит — ','Төлем түспесе, келесі ескерту күні — ')+dateAt(next)+' · 10:00';
+ const preview=L('Здравствуйте! Это Real Sport Academy. По абонементу № '+x.id+' пока не отмечена оплата '+cash(x.amount)+'. Срок оплаты — '+dateAt(x.due)+'. Если вы уже оплатили, ответьте нам, и мы проверим платёж. Спасибо!','Сәлеметсіз бе! Бұл Real Sport Academy. № '+x.id+' абонемент үшін '+cash(x.amount)+' төлем әлі тіркелмеді. Төлеу мерзімі — '+dateAt(x.due)+'. Төлеп қойған болсаңыз, бізге жазыңыз, төлемді тексереміз. Рақмет!');
+ return prev('bills',L('Ко всем счетам','Барлық шоттар'))+
+ '<div class="line"><h2>'+label(x)+' · '+x.team+'</h2>'+statusBill(x)+'</div>'+
+ '<dl class="summary">'+line(L('Срок оплаты','Төлем мерзімі'),dateAt(x.due))+line(L('Остаток','Қалдық'),cash(balance))+(settled(x)?line(L('Оплата','Төлем'),cash(x.amount)+' · '+dateAt(x.paid)):'')+'</dl>'+
+ '<p class="desc">'+why+'</p>'+
+ (x.log.length?msg('chat',L('Сообщение родителю · демо','Ата-анаға хабарлама · демо'),preview):'')+
+ '<div class="history"><b>'+L('История напоминаний','Ескерту тарихы')+'</b><p>'+(x.log.length?[...x.log].reverse().map(dateAt).join(' · ')+L(' в 10:00',' сағат 10:00-де'):L('Напоминаний не было','Ескерту болған жоқ'))+'</p></div>'+
+ (!settled(x)?button('pay',L('Отметить оплату','Төлемді белгілеу'),'primary','check'):button('bills',L('Вернуться к счетам','Шоттарға оралу'),'secondary','go'))+
+ hint(L('Учебный пример. Деньги не списываются, сообщения остаются здесь.','Сынақ үлгісі. Ақша алынбайды, хабарламалар осында қалады.'))
+}
+function bookScreen(){
+ const b=book,detail=dueBill(b.detail);
+ if(detail)return billCard(detail);
+ const late=b.rows.filter(overdue),hot=late.filter(critical);
+ const shown=b.filter==='hot'?hot:b.filter==='late'?late:b.rows;
+ const stat=(v,l)=>'<div><strong>'+v+'</strong>'+l+'</div>';
+ const toggles=(key,vals,chosen)=>'<div class="filter">'+vals.map(([k,t])=>'<button data-a="'+key+':'+k+'" aria-pressed="'+(k===chosen)+'">'+t+'</button>').join('')+'</div>';
+ const notice=b.rows.find(x=>x.log.includes(b.day));
+ const sample=notice||b.rows.find(x=>x.log.length);
+ return '<div class="dues">'+stat(cash(late.reduce((a,x)=>a+x.amount,0)),L('Долг','Берешек'))+stat(late.length,L('Просрочено','Кешіккен'))+stat(hot.length,L('От ','')+b.limit+L(' дней','+ күн'))+'</div>'+
+ '<div class="billbar">'+toggles('show',[['all',L('Все','Бәрі')],['late',L('Просрочено','Кешіккен')],['hot',b.limit+'+ '+L('дней','күн')]],b.filter)+'</div>'+
+ '<div class="ledger">'+(shown.map(x=>button('bill:'+x.id,'<b>'+label(x)+'<small>'+x.team+(x.muted&&!settled(x)?L(' · нет согласия',' · келісім жоқ'):'')+'</small></b>'+statusBill(x)+'<strong>'+cash(x.amount)+'</strong>',x.muted?'silent':'account','next')).join('')||'<p class="desc">'+L('Таких счетов нет.','Мұндай шоттар жоқ.')+'</p>')+'</div>'+
+ '<div class="limits">'+L('Выделять красным с','Қызыл түс шегі, күн')+toggles('limit',[7,14,30].map(n=>[n,n+L(' дн.','')]),b.limit)+'</div>'+
+ '<div class="mailbox"><div class="inline">'+icon('time')+L('Автопроверка · 10:00 Атырау','Автотексеру · 10:00 Атырау')+'</div>'+
+ '<p>'+L('Первое напоминание на следующий день после срока, затем раз в неделю до оплаты.','Алғашқы ескерту төлем мерзімінен кейінгі күні, әрі қарай төлемге дейін апта сайын.')+'</p>'+
+ '<p role="status"><b>'+(b.recent.length?L('Подготовлено в демо','Демода дайындалды')+' · '+b.recent.map(id=>'№ '+id).join(', '):L('Новых сообщений нет','Жаңа хабарлама жоқ'))+'</b></p>'+
+ (sample?button('bill:'+sample.id,L('Сообщение родителю','Ата-анаға хабарлама')+' · '+label(sample),'readnote','go'):'')+
+ '<div class="runbar">'+button('scan',L('Проверить ещё раз','Қайта тексеру'),'','')+button('advance',L('Следующий день →','Келесі күн →'),'','')+'</div></div>'+
+ hint(L('Нажмите на счёт, чтобы увидеть детали. Все суммы условные, отправка имитируется.','Мәліметтерді көру үшін шотты ашыңыз. Сомалар шартты, хабарламалар жіберілмейді.'))
+}
+
 function renderHeader(){
  const s=state,p=s.role==='p',c=requests().filter(r=>r.status==='waiting').length;
  document.documentElement.lang=s.lang;
  $('subtitle').textContent=L('Футбол · Атырау','Футбол · Атырау');
- $('nav').innerHTML='<button data-a="role:p" aria-pressed="'+p+'">'+icon('person')+L('Родитель','Ата-ана')+'</button><button data-a="role:t" aria-pressed="'+!p+'">'+icon('team')+L('Тренер','Жаттықтырушы')+(c?'<span class="count">'+c+'</span>':'')+'</button>';
+ $('nav').innerHTML='<button data-a="role:p" aria-pressed="'+(!billing&&p)+'">'+icon('person')+L('Родитель','Ата-ана')+'</button><button data-a="role:t" aria-pressed="'+(!billing&&!p)+'">'+icon('team')+L('Тренер','Жаттықтырушы')+(c?'<span class="count">'+c+'</span>':'')+'</button><button data-a="billing" aria-pressed="'+billing+'">'+icon('wallet')+L('Оплаты','Төлемдер')+'</button>';
  for(const locale of ['ru','kk'])$(locale).setAttribute('aria-pressed',String(s.lang===locale));
  $('reset').innerHTML=icon('reset');$('reset').title=L('Начать демо заново','Демоны қайта бастау');$('reset').setAttribute('aria-label',$('reset').title);
  $('pitchTag').innerHTML='<i class="spot"></i>'+L('Демо · Футбольная академия','Демо · Футбол академиясы');
@@ -308,10 +442,11 @@ function coach(){
  return html+hint(L('В списке есть вымышленные заявки для примера.','Тізімде мысал ретінде ойдан шығарылған өтінімдер бар.'));
 }
 function render(){
- renderHeader();$('flow').innerHTML='<section>'+(state.role==='p'?parent():coach())+'</section>';
+ renderHeader();if(billing)billingHead();$('flow').innerHTML='<section>'+(billing?bookScreen():state.role==='p'?parent():coach())+'</section>';
 }
 function act(cmd){
  const [key,arg]=cmd.split(':'),n=Number(arg),s=state,r=at(s.current);
+ bookAction(key,arg,n);
  if(key==='lang'&&['kk','ru'].includes(arg))s.lang=arg;
  if(key==='role'&&['p','t'].includes(arg)){s.role=arg;s.detail=null;s.filter='all'}
  if(key==='stage'&&n>=0&&n<s.stage){s.stage=n;if(n===0)s.avoid=null}
