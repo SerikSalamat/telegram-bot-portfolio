@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6ee">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Интерактивная демонстрация записи на первую тренировку. Две роли — родитель и тренер. Пример для Real Sport Academy в Атырау.">
+<title>Real Sport Academy · Пробная тренировка · Демо</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 2h34v22L20 38 3 24z' fill='%23094030'/%3E%3Cpath d='M8 24 19 8h6L14 24zm10 0 10-16h5L23 24z' fill='%23c5fb5a'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#112d24;--muted:#54685e;--line:#dce4da;--pale:#f0f4eb;--bg:#f5f6ef;--night:#063c2f;--green:#086043;--grass:#c2fb64;--alert:#a34235;--shade:0 20px 65px -36px #133d2d47;--sans:"Inter","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{border:none;background:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #318df4;outline-offset:3px}
+button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):active{transform:scale(.985)}
+button{transition:background .16s,transform .16s,border-color .16s}
+h1,h2,h3,p{margin:0}svg{flex-shrink:0;display:block}.ic{width:20px;height:20px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1120px,93%);margin:auto}
+header,.brand,.roles,.tools,.language,.line,.bot,.inline,.head,.pagefoot,.row,.pill,.tag,.chip,.tally,.filter,.tally span,.pill .ic{display:flex;align-items:center}
+header,.head,.line,.row,.pagefoot,.tally{justify-content:space-between}
+header{gap:16px;padding:21px 0;border-bottom:1px solid #16332320;display:grid;grid-template-columns:1fr auto 1fr}
+.brand{gap:11px;font-size:17px;line-height:1.15;letter-spacing:-.45px}
+.brand strong{display:block;font-weight:760}
+.brand small{display:block;letter-spacing:1.5px;text-transform:uppercase;font-size:10.5px;margin-top:5px;font-weight:650;color:#476155}
+.badge{width:42px;height:48px}
+.roles,.language{gap:3px;padding:4px;border-radius:15px;background:#e7ece3}
+.roles button,.language button{border-radius:11px;font-size:14px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 20px;white-space:nowrap}
+.roles button[aria-pressed=true]{color:white;background:var(--night);box-shadow:0 3px 9px #0b372418}
+.roles .ic{width:18px;height:18px}.count{background:var(--grass);color:#163e26;font-size:11px;border-radius:30px;min-width:19px;line-height:19px}
+.tools{gap:13px;justify-content:flex-end}.language{padding:3px;border-radius:12px}.language button{font-size:12px;padding:8px 10px;border-radius:9px}.language button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #13412116}
+.reset{padding:9px;border:1px solid #ccd8ce;border-radius:12px}
+main{display:grid;grid-template-columns: .94fr 1.06fr;gap:22px;align-items:stretch;margin:clamp(24px,4.2vh,48px) 0 24px}
+.pitch{position:relative;isolation:isolate;overflow:hidden;min-height:560px;padding:38px;border-radius:31px;background:radial-gradient(ellipse 87% 72% at 82% 83%,#327c47 0%,transparent 95%),linear-gradient(140deg,#052d25,#064834);color:white;display:flex;flex-direction:column}
+.pitch:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(116deg,transparent,transparent 57px,#06292229 57px,#06292229 114px);mask-image:linear-gradient(to bottom,transparent,#000);z-index:-3}
+.tag{font-size:11px;gap:8px;font-weight:750;letter-spacing:1.65px;text-transform:uppercase;color:var(--grass)}.tag .spot{width:8px;height:8px;border-radius:50%;background:currentColor}
+h1{font-weight:780;line-height:.99;font-size:clamp(39px,5vw,63px);letter-spacing:-.061em;margin:24px 0 18px}
+h1 em{font-style:normal;color:var(--grass);display:block}
+#teaser{color:#deeee4;max-width:345px;font-size:16px;line-height:1.44;position:relative}
+.orb{width:46%;position:absolute;right:7%;bottom:11%;z-index:-1;filter:drop-shadow(8px 26px 12px #03221469);transform:rotate(-14deg)}
+.artwork{position:absolute;width:111%;left:-6%;bottom:-8%;z-index:-2;opacity:.9;pointer-events:none}
+.pitchNote{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:235px;font-size:13px;font-weight:600;color:#eff8ee}.pitchNote .ic{width:17px;color:var(--grass)}
+.card{background:white;border-radius:31px;padding:28px 32px;box-shadow:var(--shade);border:1px solid #173e2110;min-width:0}
+.head{gap:8px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.bot{gap:11px;min-width:0}.bot .avatar{display:grid;place-items:center;background:#ddf5b9;color:#19462a;width:44px;height:44px;border-radius:50%;position:relative}
+.avatar .ic{width:25px;height:25px}.avatar:after{position:absolute;bottom:0;right:0;content:"";border-radius:50%;width:10px;height:10px;background:#31ab65;border:2px solid white}
+.bot strong{display:block;font-size:16px;letter-spacing:-.3px}.bot small{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+.pill{background:#f1f5ee;padding:6px 11px;gap:5px;font-size:11px;border-radius:30px;font-weight:750;letter-spacing:.8px;color:var(--muted);flex:none}
+#flow{outline:none}.step{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:21px 0 17px;font-size:12px;font-weight:660;color:var(--green)}.meter{flex:1;display:flex;gap:5px}.meter i{height:5px;border-radius:99px;background:#e7ede4;flex:1}.meter .filled{background:#279066}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px;justify-content:flex-end}
+.chip{gap:6px;max-width:100%;background:var(--night);color:white;border-radius:14px 14px 4px 14px;padding:8px 13px;font-size:13px;text-align:left}.chip .ic{width:13px;height:13px;color:var(--grass)}
+.bubble{margin:14px 0 17px;background:var(--pale);border-radius:5px 21px 21px 21px;padding:18px 19px}
+h2{font-size:clamp(21px,2.1vw,27px);letter-spacing:-.04em;line-height:1.13;font-weight:730}
+.bubble p,.desc{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
+.opts{display:grid;gap:9px}.years{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick,.primary,.secondary,.back,.linkaction,.day,.action{display:flex;gap:10px;justify-content:center;align-items:center;padding:14px 16px;border-radius:14px;min-height:49px;font-size:15px;font-weight:660;text-align:left;width:100%}
+.pick,.secondary,.day,.action{border:1px solid #d5dfd5;background:white}
+.pick{text-align:left;justify-content:space-between;min-height:59px}.pick .ic,.day .ic{color:#538071;width:18px}
+.years .pick{font-size:19px;padding:13px;justify-content:center;letter-spacing:-.5px;min-height:54px}
+.pick:hover,.secondary:hover,.day:hover,.action:hover{background:#f2fbdf;border-color:#64a54f}
+.pick span,.day span,.action span{flex:1}.pick small,.day small,.action small{display:block;font-weight:450;font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:0}
+.primary{background:var(--grass);color:#122e21;min-height:52px;justify-content:space-between;gap:13px}
+.primary:hover{background:#aaed3b}.primary .ic{width:21px;height:21px}
+.back,.linkaction{min-height:39px;font-size:13px;color:var(--muted);padding:10px 6px}.back .ic,.linkaction .ic{width:17px;height:17px}
+.back:hover,.linkaction:hover{text-decoration:underline}
+.row{gap:10px}.row>*{flex:1}.smallprint{color:var(--muted);font-size:12.5px;display:flex;align-items:flex-start;gap:7px;margin:18px 0 0}.smallprint .ic{margin-top:1px;width:16px;height:16px}
+.day{gap:12px;justify-content:space-between;padding:12px 14px}.day>strong{font-weight:720;font-size:17px}
+.accent{color:var(--green)}.danger{color:var(--alert)}.summary{margin:15px 0;border:1px solid var(--line);padding:4px 16px;border-radius:16px}
+.summary div{display:flex;align-items:baseline;gap:12px;justify-content:space-between;border-top:1px solid #e3e9df;padding:10px 0;font-size:14px}
+.summary div:first-child{border:0}.summary dt{color:var(--muted)}.summary dd{margin:0;text-align:right;font-weight:640}
+.stageTitle{margin:22px 0 10px;display:flex;align-items:center;gap:12px}.stageTitle>.ic{width:34px;height:34px;background:#e4f6c9;color:#126044;padding:7px;border-radius:50%}
+.msg{margin:14px 0;background:#eff7ed;padding:14px 16px;font-size:14px;border-radius:4px 17px 17px;color:var(--night);line-height:1.5}
+.msg .inline{gap:8px;font-weight:700;margin-bottom:4px}.msg .ic{width:17px;height:17px}
+.msg a{color:var(--green);display:inline-block;text-decoration:underline;text-underline-offset:3px;margin-top:9px}
+.ticket{padding:17px 18px;border-radius:17px;background:var(--night);color:white;position:relative;margin:14px 0}
+.ticket .line{gap:10px;flex-wrap:wrap}.ticket strong{font-size:22px;letter-spacing:-.65px}.ticket .time{color:var(--grass)}
+.ticket p{font-size:13px;color:#dcebe2;margin-top:5px}.ticket .stub{border-top:1px dashed #ffffff62;margin-top:14px;padding-top:12px;font-size:13px}
+.coachBody .head{margin-bottom:16px}.filter{gap:6px;flex-wrap:wrap;margin:12px 0 18px}
+.filter button{font-size:13px;font-weight:620;background:var(--pale);border-radius:11px;padding:9px 12px}
+.filter button[aria-pressed=true]{background:var(--night);color:white}
+.group{margin:14px 0 9px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;font-weight:700;color:var(--muted)}
+.action{justify-content:space-between;gap:8px;padding:13px}.mine{background:#f7ffe9;border-color:#96c75b}
+.flag{border-radius:8px;background:#e3f3e7;color:#22553a;font-size:11px;font-weight:690;padding:5px 8px}.waiting{background:#ffefcc;color:#765017}.action .ic{width:16px;height:16px}
+.pagefoot{color:#56665b;font-size:12px;border-top:1px solid #16332320;padding:18px 0 24px;gap:15px;flex-wrap:wrap}
+.pagefoot .inline{gap:7px}.pagefoot .ic{width:16px;height:16px}
+.dialog{border:none;border-radius:20px;width:min(385px,92vw);padding:23px;color:var(--ink)}.dialog::backdrop{background:#0d241d80}.dialog .opts{margin-top:18px}
+@keyframes enter{from{transform:translateY(5px);opacity:.45}}
+#flow>section{animation:enter .23s ease-out}
+@media(max-width:1000px){.wrap{width:94%}.roles button{padding:9px 13px}.pitch,.card{padding:24px}.pitch{min-height:515px}
+.orb{width:52%;bottom:16%}.brand strong{font-size:15px}#teaser{font-size:15px}main{grid-template-columns:.85fr 1.15fr;gap:16px}}
+@media(max-width:790px){.wrap{width:93%;max-width:570px}header{grid-template-columns:1fr auto;gap:14px;padding:14px 0 0;border:0}.roles{grid-row:2;grid-column:1/-1}.roles button{flex:1}.tools{gap:8px}.brand{gap:8px}.brand small{font-size:9px;letter-spacing:1px}.badge{width:35px;height:40px}.reset{padding:8px}.language button{padding:8px}
+main{display:flex;flex-direction:column;gap:13px;margin:14px 0 18px}.pitch{min-height:0;padding:22px 21px;height:178px;border-radius:24px;justify-content:center}.tag{font-size:10px;letter-spacing:1.1px}.tag .spot{width:6px;height:6px}h1{font-size:clamp(29px,7.6vw,39px);letter-spacing:-.055em;margin:12px 0 10px}.pitchNote{margin:0;padding:0;font-size:12px;gap:6px}.pitchNote .ic{width:14px}#teaser{display:none}.orb{width:min(31%,146px);right:4%;bottom:auto;top:50%;transform:translateY(-47%) rotate(-13deg)}.artwork{width:85%;bottom:auto;left:31%;top:50%;transform:translateY(-50%)}
+.card{border-radius:22px;padding:21px}.bot .avatar{width:38px;height:38px}.head{padding-bottom:14px}.bot strong{font-size:15px}.step{margin:17px 0 13px}.bubble{padding:15px;margin:12px 0 14px}h2{font-size:22px}.pick,.day{min-height:49px}.years .pick{min-height:48px;padding:10px;font-size:18px}
+.pagefoot{gap:8px;justify-content:flex-start}.firstoff .pitch{display:none}.smallprint{margin-top:14px}.chip{font-size:12px}.firstoff .card{min-height:414px}
+}
+@media(max-width:420px){.brand strong{font-size:14px}.brand{line-height:1.13}.language button{padding:7px}.tools{gap:6px}.reset .ic{width:17px;height:17px}.pitch{padding:17px;height:155px}h1{font-size:7.45vw}.pitchNote{font-size:11px}.card{padding:17px}.pick,.secondary,.primary,.action{font-size:14px}.tag{font-size:9px}.summary div{font-size:13px}.filter button{font-size:12px;padding:8px 9px}.bot{gap:9px}.tag{letter-spacing:.7px}.action{padding:11px}.action small{font-size:12px}.ticket strong{font-size:20px}}
+@media(max-width:355px){.brand strong{max-width:100px}.pitch{padding:13px}.card{padding:13px}.roles button{padding-inline:4px}.language button{padding:5px}.pick{font-size:13px}.day{font-size:13px}h1{font-size:7.4vw}.pill{font-size:10px}.tag{font-size:8px}.filter{gap:4px}.filter button{padding:8px 6px}}
+@media(min-width:791px) and (max-width:1000px){h1{font-size:4.45vw}.pitchNote{padding-top:212px}.orb{bottom:12%}}
+@media(min-width:1001px){.pitchNote{padding-top:247px}}
+@media(max-width:390px){html[lang=kk] .roles button{font-size:12px;padding-inline:4px;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg class="badge" viewBox="0 0 46 51" aria-hidden="true"><path d="M2 4 23 1 44 4V25Q44 39 23 50 2 39 2 25Z" fill="#073d30"/><path d="M6 8 23 5 40 8V25Q40 36 23 45 6 36 6 25z" fill="none" stroke="#75a786"/><path d="m9 31 12-18h5L14 31zm10 0 12-18h5L24 31z" fill="#c4f86a"/><path d="m27 31 4-6 4 6Z" fill="#fff"/></svg><div><strong>Real Sport Academy</strong><small id="subtitle"></small></div></div>
+<nav class="roles" id="nav"></nav>
+<div class="tools"><div class="language"><button id="ru" data-a="lang:ru" lang="ru" aria-label="Русский">RU</button><button id="kk" data-a="lang:kk" lang="kk" aria-label="Қазақша">ҚАЗ</button></div><button class="reset" id="reset" data-a="reset"></button></div>
+</header>
+<main>
+<aside class="pitch" aria-label="Real Sport Academy">
+<div class="tag" id="pitchTag"></div><h1 id="title"></h1><p id="teaser"></p>
+<svg class="artwork" viewBox="0 0 550 370" aria-hidden="true"><g transform="rotate(-21 275 220)" stroke="#e6ffc2" opacity=".27" fill="none" stroke-width="1.8"><path d="M-80 80H478V459H-80zM180 80V460M477 143H379V335H477M477 194H441V280H477"/><circle cx="180" cy="240" r="61"/><circle cx="180" cy="240" r="3"/><path d="M379 192q-55 45 0 96M461 80a17 17 0 0 0 17 17"/></g><g fill="none" stroke="#c7fe64" stroke-width="2.6" stroke-linecap="round"><path d="M42 226Q164 95 291 188" stroke-dasharray="6 10"/><path d="m271 190 22-1-7-20M151 245l15 15m0-15-15 15M195 112l13 13m0-13-13 13"/><circle cx="116" cy="178" r="9"/></g></svg>
+<svg class="orb" viewBox="-3 -3 206 206" aria-hidden="true"><defs><radialGradient id="shine" cx=".28" cy=".18" r=".9"><stop stop-color="white" stop-opacity=".24"/><stop offset=".4" stop-color="#fcfff8" stop-opacity="0"/><stop offset=".7" stop-color="#457561" stop-opacity=".19"/><stop offset=".92" stop-color="#001b15" stop-opacity=".67"/><stop offset="1" stop-color="#a2ff77" stop-opacity=".68"/></radialGradient><clipPath id="ballClip"><circle r="100" cx="100" cy="100"/></clipPath><pattern id="grain" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><circle r=".48" fill="#051f18" opacity=".17" cx="1" cy="1"/></pattern></defs><g clip-path="url(#ballClip)"><circle r="100" cx="100" cy="100" fill="#f4f5e9"/>
+<path d="M6.9,63.4 4.7,69.7 2.9,76.1 1.5,82.5 0.6,89.0 0.1,95.3 0.0,101.5 0.3,107.4 0.9,113.1 1.0,114.1 1.1,115.1 1.3,116.1 1.4,116.9 1.6,117.8 1.7,118.6 1.9,119.4 2.0,120.1 1.4,116.5 0.8,112.8 0.4,109.1 0.1,105.3 0.0,101.6 0.0,98.0 0.2,94.3 0.6,90.8 1.1,85.9 1.9,81.0 2.9,76.1 4.2,71.3 5.8,66.5 7.6,61.8 9.6,57.3 11.8,52.9 12.7,51.3 13.7,49.6 14.7,47.9 15.7,46.1 16.9,44.4 18.1,42.7 19.3,40.9 20.6,39.2 18.9,41.5 17.2,43.9 15.4,46.6 13.7,49.5 11.9,52.6 10.2,56.0 8.5,59.6Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M6.4,64.8 4.4,70.5 2.8,76.3 1.6,82.2 0.7,88.1 0.2,93.8 0.0,99.5 0.1,105.0 0.5,110.2 0.6,111.3 0.8,112.2 0.9,113.2 1.0,114.1 1.1,114.9 1.2,115.7 1.4,116.5 1.5,117.3 1.0,113.8 0.5,110.4 0.2,106.9 0.1,103.4 0.0,100.0 0.1,96.6 0.2,93.2 0.6,89.9 1.1,85.4 1.9,80.9 2.8,76.3 4.1,71.8 5.5,67.3 7.1,63.0 8.9,58.7 10.9,54.6 11.7,53.1 12.5,51.5 13.4,49.9 14.4,48.3 15.4,46.7 16.4,45.1 17.5,43.4 18.7,41.8 17.1,44.0 15.5,46.4 14.0,49.0 12.4,51.8 10.8,54.8 9.3,57.9 7.8,61.3Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M200.0,101.7 200.0,102.7 199.9,103.8 199.9,104.7 199.8,105.7 199.8,106.6 199.7,107.5 199.6,108.4 199.6,109.2 199.0,114.1 198.2,119.0 197.1,123.9 195.8,128.7 194.2,133.5 192.4,138.2 190.4,142.7 188.2,147.1 186.9,149.5 185.5,151.9 184.0,154.3 182.4,156.7 180.7,159.0 178.9,161.4 177.1,163.7 175.1,166.0 177.0,163.8 179.0,161.4 180.9,158.8 182.8,156.1 184.7,153.1 186.6,150.0 188.4,146.7 190.2,143.2 192.6,137.9 194.6,132.5 196.2,127.1 197.6,121.8 198.6,116.5 199.3,111.4 199.8,106.5Z" fill="#0a201b" stroke="#3b5246" stroke-width=".85"/>
+<path d="M199.9,104.3 199.9,105.2 199.8,106.1 199.8,107.0 199.7,107.9 199.6,108.7 199.5,109.5 199.5,110.3 199.4,111.1 198.8,115.6 198.0,120.1 196.9,124.7 195.7,129.2 194.2,133.6 192.5,137.9 190.7,142.1 188.7,146.2 187.5,148.5 186.2,150.7 184.8,152.9 183.4,155.2 181.9,157.4 180.3,159.6 178.6,161.8 176.9,163.9 178.6,161.8 180.4,159.5 182.1,157.0 183.9,154.4 185.6,151.7 187.3,148.8 189.0,145.7 190.6,142.4 192.7,137.6 194.5,132.7 196.1,127.8 197.3,122.9 198.4,118.1 199.1,113.4 199.6,108.8Z" fill="none" stroke="#adc2ae" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M110.5,199.4 114.9,198.9 119.2,198.1 123.3,197.2 127.3,196.2 131.1,195.0 134.7,193.8 138.1,192.4 141.4,191.0 139.3,192.0 137.2,192.8 135.1,193.6 133.1,194.4 131.0,195.1 128.9,195.7 126.8,196.2 124.7,196.5 119.9,197.6 114.9,198.6 109.8,199.2 104.7,199.6 99.6,199.8 94.5,199.6 89.5,199.3 84.5,198.7 83.2,198.6 81.8,198.3 80.4,198.1 79.0,197.8 77.6,197.5 76.2,197.1 74.7,196.8 73.3,196.4 77.4,197.4 81.6,198.3 86.1,199.0 90.7,199.6 95.5,199.9 100.4,200.0 105.5,199.9Z" fill="#0a201b" stroke="#3b5246" stroke-width=".85"/>
+<path d="M110.3,199.5 114.3,199.0 118.2,198.3 122.0,197.5 125.7,196.6 129.2,195.6 132.6,194.5 135.9,193.3 139.0,192.1 137.0,192.9 135.1,193.6 133.2,194.3 131.2,195.0 129.3,195.6 127.4,196.2 125.4,196.7 123.5,197.0 119.0,198.0 114.3,198.8 109.7,199.4 104.9,199.7 100.2,199.9 95.4,199.8 90.7,199.5 86.2,199.0 84.9,198.9 83.6,198.7 82.4,198.4 81.1,198.2 79.8,197.9 78.5,197.7 77.1,197.3 75.8,197.0 79.6,197.9 83.6,198.6 87.8,199.2 92.1,199.7 96.5,199.9 101.0,200.0 105.6,199.8Z" fill="none" stroke="#adc2ae" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M174.9,33.7 175.9,34.9 177.0,36.1 177.9,37.3 178.9,38.6 179.8,39.8 180.7,41.0 181.4,42.4 181.9,43.8 184.4,47.9 186.7,52.2 188.7,56.7 190.6,61.3 192.2,66.0 193.6,70.8 194.7,75.6 195.5,80.4 196.9,83.8 198.0,87.4 198.9,91.0 199.5,94.7 199.9,98.4 200.0,102.0 199.8,105.7 199.6,109.2 199.6,108.4 199.7,107.5 199.8,106.6 199.8,105.7 199.9,104.7 199.9,103.8 200.0,102.7 200.0,101.7 199.9,96.6 199.6,91.2 199.0,85.8 198.0,80.2 196.7,74.6 195.1,69.0 193.1,63.6 190.8,58.2 189.1,54.5 187.2,51.0 185.2,47.7 183.2,44.5 181.1,41.6 179.1,38.8 177.0,36.2Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M176.9,36.1 177.8,37.2 178.7,38.3 179.6,39.5 180.5,40.6 181.3,41.8 182.1,42.9 182.8,44.1 183.3,45.5 185.5,49.3 187.6,53.4 189.5,57.5 191.3,61.8 192.8,66.2 194.1,70.6 195.1,75.0 196.0,79.5 197.2,82.7 198.2,86.0 199.0,89.4 199.5,92.8 199.9,96.2 200.0,99.6 200.0,103.0 199.8,106.4 199.8,105.5 199.9,104.7 199.9,103.8 200.0,102.9 200.0,102.0 200.0,101.1 200.0,100.1 200.0,99.1 199.8,94.3 199.4,89.4 198.8,84.4 197.8,79.3 196.6,74.2 195.1,69.1 193.3,64.1 191.3,59.2 189.7,55.7 188.0,52.5 186.2,49.4 184.4,46.4 182.6,43.6 180.7,40.9 178.8,38.4Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M75.2,3.1 72.7,3.8 70.2,4.5 67.7,5.4 65.1,6.3 62.4,7.3 59.8,8.4 57.1,9.7 54.4,11.0 49.6,13.6 44.8,16.6 40.2,19.8 35.8,23.3 31.6,27.0 27.7,30.9 24.0,35.0 20.6,39.2 19.3,40.9 18.1,42.7 16.9,44.4 15.7,46.1 14.7,47.9 13.7,49.6 12.7,51.3 11.8,52.9 13.1,50.5 14.7,48.2 16.5,46.0 18.5,43.9 20.7,42.0 23.1,40.2 25.7,38.6 28.5,37.2 31.8,33.5 35.4,30.0 39.2,26.5 43.2,23.3 47.3,20.2 51.6,17.4 55.9,14.8 60.2,12.5 61.8,10.6 63.4,8.8 65.2,7.3 67.1,6.1 69.0,5.0 71.1,4.3 73.1,3.7Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M72.3,3.9 70.0,4.6 67.6,5.4 65.3,6.2 62.8,7.2 60.4,8.2 58.0,9.3 55.5,10.4 53.0,11.7 48.6,14.2 44.3,17.0 40.1,19.9 36.0,23.2 32.1,26.6 28.5,30.1 25.0,33.8 21.9,37.6 20.6,39.2 19.4,40.8 18.2,42.4 17.1,44.0 16.1,45.6 15.1,47.2 14.1,48.7 13.2,50.3 14.5,48.1 16.0,45.9 17.7,43.9 19.6,42.0 21.7,40.2 23.9,38.5 26.3,37.0 28.8,35.7 32.0,32.3 35.3,29.0 38.9,25.8 42.6,22.8 46.4,20.0 50.3,17.3 54.3,14.9 58.4,12.7 59.8,10.9 61.4,9.4 63.0,8.0 64.7,6.8 66.6,5.8 68.5,5.1 70.4,4.5Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M35.8,176.6 40.0,180.0 44.4,183.1 49.1,186.1 53.8,188.7 58.7,191.1 63.6,193.1 68.4,194.9 73.3,196.4 74.7,196.8 76.2,197.1 77.6,197.5 79.0,197.8 80.4,198.1 81.8,198.3 83.2,198.6 84.5,198.7 81.4,197.8 78.3,196.7 75.3,195.4 72.2,193.8 69.3,191.9 66.4,189.9 63.7,187.6 61.1,185.1 56.5,183.2 52.0,181.0 47.6,178.6 43.3,176.0 39.1,173.2 35.1,170.2 31.4,167.1 27.8,163.8 26.0,163.4 24.2,162.9 22.7,162.2 21.3,161.3 20.2,160.2 19.3,159.0 18.4,157.8 17.5,156.5 19.3,159.1 21.3,161.6 23.3,164.2 25.6,166.8 27.9,169.3 30.4,171.8 33.0,174.2Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M36.6,177.3 40.5,180.4 44.6,183.3 48.9,185.9 53.2,188.4 57.7,190.6 62.2,192.6 66.7,194.3 71.1,195.7 72.5,196.1 73.8,196.5 75.2,196.9 76.5,197.2 77.8,197.5 79.1,197.8 80.4,198.1 81.6,198.2 78.7,197.4 75.9,196.3 73.0,195.0 70.2,193.5 67.4,191.8 64.8,189.9 62.2,187.8 59.8,185.5 55.6,183.7 51.4,181.7 47.3,179.5 43.3,177.0 39.4,174.4 35.7,171.7 32.2,168.8 28.8,165.8 27.1,165.4 25.6,164.8 24.1,164.1 22.9,163.3 21.8,162.3 20.9,161.2 20.1,160.1 19.2,159.0 21.0,161.3 22.9,163.7 24.9,166.0 27.0,168.4 29.2,170.7 31.6,172.9 34.0,175.2Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M141.6,9.1 138.3,7.6 135.0,6.3 131.7,5.2 128.4,4.1 125.1,3.2 121.8,2.4 118.6,1.8 115.5,1.2 116.8,1.4 118.2,1.8 119.5,2.3 120.8,3.2 122.0,4.3 123.1,5.7 124.2,7.2 125.2,9.0 129.6,10.9 134.0,13.0 138.4,15.4 142.7,18.0 146.9,20.8 150.9,23.8 154.8,27.0 158.5,30.3 161.9,31.4 165.3,32.6 168.6,34.1 171.7,35.7 174.6,37.6 177.2,39.5 179.7,41.6 181.9,43.8 181.4,42.4 180.7,41.0 179.8,39.8 178.9,38.6 177.9,37.3 177.0,36.1 175.9,34.9 174.9,33.7 171.5,30.1 167.8,26.5 163.9,23.1 159.8,19.8 155.5,16.8 151.0,14.0 146.3,11.4Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M142.5,9.5 139.5,8.1 136.5,6.9 133.4,5.8 130.4,4.7 127.3,3.8 124.3,3.0 121.3,2.3 118.4,1.7 119.6,1.9 120.9,2.3 122.1,2.9 123.3,3.7 124.4,4.7 125.5,5.9 126.5,7.4 127.4,9.0 131.6,10.7 135.7,12.7 139.7,15.0 143.7,17.4 147.6,20.0 151.3,22.8 155.0,25.7 158.4,28.8 161.6,29.8 164.7,31.0 167.7,32.4 170.6,33.9 173.3,35.6 175.8,37.4 178.1,39.3 180.3,41.4 179.7,40.0 179.0,38.8 178.2,37.7 177.3,36.5 176.4,35.4 175.4,34.3 174.4,33.2 173.5,32.1 170.2,28.8 166.8,25.6 163.1,22.4 159.3,19.5 155.3,16.7 151.1,14.1 146.9,11.7Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M188.2,147.1 187.1,148.6 185.8,150.1 184.2,151.4 182.4,152.6 180.3,153.7 178.1,154.7 175.7,155.4 173.1,156.1 169.8,159.7 166.2,163.2 162.4,166.6 158.5,169.9 154.3,172.9 150.1,175.8 145.8,178.4 141.4,180.8 139.7,183.5 137.8,186.0 135.8,188.4 133.7,190.5 131.6,192.4 129.3,194.0 127.0,195.4 124.7,196.5 126.8,196.2 128.9,195.7 131.0,195.1 133.1,194.4 135.1,193.6 137.2,192.8 139.3,192.0 141.4,191.0 146.0,188.8 150.6,186.3 155.1,183.4 159.5,180.4 163.7,177.1 167.8,173.5 171.6,169.8 175.1,166.0 177.1,163.7 178.9,161.4 180.7,159.0 182.4,156.7 184.0,154.3 185.5,151.9 186.9,149.5Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M186.7,149.7 185.7,151.1 184.4,152.5 182.9,153.7 181.2,154.9 179.3,155.9 177.3,156.7 175.1,157.5 172.7,158.1 169.6,161.4 166.2,164.7 162.7,167.8 159.0,170.8 155.2,173.7 151.2,176.4 147.2,178.8 143.2,181.1 141.5,183.6 139.8,185.9 138.0,188.0 136.0,190.0 134.0,191.8 131.9,193.3 129.8,194.6 127.6,195.7 129.6,195.4 131.5,194.9 133.5,194.2 135.4,193.5 137.3,192.8 139.2,192.0 141.1,191.2 143.0,190.3 147.3,188.1 151.5,185.7 155.7,183.1 159.7,180.2 163.6,177.2 167.3,173.9 170.9,170.5 174.2,167.0 176.0,165.0 177.8,162.8 179.5,160.7 181.1,158.5 182.6,156.3 184.1,154.1 185.5,151.9Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M17.5,156.5 18.4,157.8 19.3,159.0 20.2,160.2 21.3,161.3 22.7,162.2 24.2,162.9 26.0,163.4 27.8,163.8 26.7,160.8 25.7,157.5 24.9,154.1 24.4,150.4 24.0,146.7 23.8,142.9 23.8,138.9 24.0,135.0 21.6,130.7 19.3,126.3 17.3,121.7 15.4,117.1 13.8,112.4 12.4,107.7 11.3,103.1 10.4,98.5 8.3,97.5 6.5,96.5 4.9,95.5 3.5,94.5 2.4,93.5 1.5,92.6 0.9,91.7 0.6,90.8 0.2,94.3 0.0,98.0 0.0,101.6 0.1,105.3 0.4,109.1 0.8,112.8 1.4,116.5 2.0,120.1 3.2,125.0 4.5,129.8 6.2,134.6 8.0,139.3 10.1,143.8 12.4,148.3 14.9,152.5Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M16.3,154.8 17.1,155.9 17.9,157.1 18.8,158.2 19.8,159.2 21.1,160.0 22.5,160.7 24.1,161.3 25.8,161.7 24.8,158.8 23.9,155.7 23.2,152.5 22.6,149.1 22.3,145.6 22.1,142.1 22.1,138.5 22.2,134.8 20.0,130.8 17.9,126.7 16.1,122.4 14.3,118.1 12.8,113.8 11.5,109.4 10.4,105.1 9.5,100.8 7.7,99.9 6.0,99.0 4.5,98.1 3.3,97.2 2.2,96.3 1.4,95.4 0.8,94.5 0.4,93.6 0.1,97.0 0.0,100.4 0.1,103.8 0.3,107.2 0.6,110.7 1.0,114.1 1.5,117.5 2.2,120.9 3.3,125.4 4.6,129.8 6.1,134.3 7.8,138.6 9.7,142.9 11.7,147.0 14.0,151.0Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M75.2,3.1 73.1,3.7 71.1,4.3 69.0,5.0 67.1,6.1 65.2,7.3 63.4,8.8 61.8,10.6 60.2,12.5 63.8,12.1 67.4,12.0 71.2,12.1 75.1,12.4 79.1,13.0 83.1,13.7 87.1,14.7 91.1,15.9 95.3,14.3 99.6,12.9 104.0,11.6 108.3,10.6 112.7,9.9 116.9,9.4 121.1,9.1 125.2,9.0 124.2,7.2 123.1,5.7 122.0,4.3 120.8,3.2 119.5,2.3 118.2,1.8 116.8,1.4 115.5,1.2 110.5,0.6 105.5,0.2 100.4,0.0 95.3,0.1 90.1,0.5 85.1,1.1 80.1,2.0Z" fill="#0a201b" stroke="#3b5246" stroke-width=".85"/>
+<path d="M76.5,2.8 74.6,3.3 72.6,3.8 70.8,4.6 69.0,5.5 67.2,6.7 65.5,8.1 64.0,9.6 62.5,11.4 65.8,11.1 69.3,11.0 72.8,11.1 76.4,11.4 80.1,11.9 83.8,12.6 87.5,13.5 91.2,14.6 95.1,13.1 99.1,11.8 103.1,10.7 107.2,9.8 111.2,9.0 115.2,8.5 119.1,8.3 122.9,8.2 122.0,6.5 120.9,5.1 119.9,3.9 118.7,2.9 117.5,2.1 116.3,1.5 115.1,1.2 113.9,1.0 109.3,0.4 104.6,0.1 99.8,0.0 95.1,0.1 90.3,0.5 85.6,1.0 81.0,1.8Z" fill="none" stroke="#adc2ae" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M11.8,52.9 9.6,57.3 7.6,61.8 5.8,66.5 4.2,71.3 2.9,76.1 1.9,81.0 1.1,85.9 0.6,90.8 0.9,91.7 1.5,92.6 2.4,93.5 3.5,94.5 4.9,95.5 6.5,96.5 8.3,97.5 10.4,98.5 11.7,94.3 13.3,90.0 15.2,85.8 17.3,81.5 19.6,77.3 22.1,73.2 24.8,69.2 27.6,65.4 27.1,61.5 26.7,57.7 26.5,53.9 26.5,50.3 26.7,46.7 27.1,43.4 27.7,40.2 28.5,37.2 25.7,38.6 23.1,40.2 20.7,42.0 18.5,43.9 16.5,46.0 14.7,48.2 13.1,50.5Z" fill="#0a201b" stroke="#3b5246" stroke-width=".85"/>
+<path d="M11.3,53.8 9.3,57.9 7.5,62.1 5.9,66.4 4.4,70.9 3.2,75.4 2.2,79.9 1.4,84.5 0.9,89.0 1.3,89.8 1.9,90.6 2.7,91.5 3.7,92.4 5.0,93.3 6.5,94.2 8.1,95.2 10.0,96.1 11.3,92.2 12.8,88.3 14.6,84.3 16.5,80.4 18.6,76.5 21.0,72.7 23.4,68.9 26.0,65.3 25.5,61.8 25.2,58.2 25.1,54.8 25.1,51.4 25.3,48.1 25.6,45.0 26.2,42.0 26.8,39.2 24.3,40.5 21.9,42.0 19.7,43.7 17.6,45.5 15.7,47.4 14.1,49.5 12.6,51.6Z" fill="none" stroke="#adc2ae" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M199.6,109.2 199.8,105.7 200.0,102.0 199.9,98.4 199.5,94.7 198.9,91.0 198.0,87.4 196.9,83.8 195.5,80.4 194.5,81.3 193.2,82.3 191.7,83.4 189.9,84.6 187.8,85.7 185.6,86.9 183.1,88.1 180.5,89.4 179.8,94.0 178.9,98.8 177.8,103.6 176.5,108.5 174.9,113.3 173.2,118.0 171.3,122.7 169.3,127.2 170.4,131.1 171.3,135.0 172.1,138.8 172.7,142.5 173.1,146.1 173.3,149.6 173.3,152.9 173.1,156.1 175.7,155.4 178.1,154.7 180.3,153.7 182.4,152.6 184.2,151.4 185.8,150.1 187.1,148.6 188.2,147.1 190.4,142.7 192.4,138.2 194.2,133.5 195.8,128.7 197.1,123.9 198.2,119.0 199.0,114.1Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M199.5,110.1 199.8,106.8 199.9,103.4 199.8,100.0 199.4,96.6 198.9,93.2 198.1,89.8 197.1,86.5 195.9,83.2 194.8,84.1 193.6,85.1 192.1,86.1 190.5,87.2 188.6,88.2 186.5,89.3 184.2,90.5 181.8,91.6 181.2,96.0 180.3,100.4 179.2,104.9 178.0,109.4 176.6,113.8 175.0,118.3 173.3,122.6 171.4,126.8 172.4,130.4 173.3,134.0 174.0,137.5 174.5,141.0 174.9,144.4 175.1,147.6 175.1,150.7 175.0,153.7 177.3,153.1 179.6,152.3 181.6,151.4 183.5,150.4 185.2,149.3 186.7,148.1 187.9,146.7 189.0,145.3 191.0,141.2 192.9,137.0 194.5,132.6 195.9,128.2 197.2,123.7 198.2,119.1 198.9,114.6Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M61.1,185.1 63.7,187.6 66.4,189.9 69.3,191.9 72.2,193.8 75.3,195.4 78.3,196.7 81.4,197.8 84.5,198.7 89.5,199.3 94.5,199.6 99.6,199.8 104.7,199.6 109.8,199.2 114.9,198.6 119.9,197.6 124.7,196.5 127.0,195.4 129.3,194.0 131.6,192.4 133.7,190.5 135.8,188.4 137.8,186.0 139.7,183.5 141.4,180.8 138.8,179.8 136.1,178.6 133.2,177.2 130.3,175.6 127.2,173.7 124.2,171.7 121.0,169.5 117.9,167.2 113.0,168.1 108.0,168.8 102.9,169.4 97.8,169.7 92.7,169.9 87.6,169.9 82.6,169.7 77.8,169.4 75.5,172.0 73.2,174.4 70.9,176.7 68.8,178.8 66.7,180.7 64.7,182.4 62.8,183.9Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M63.8,186.0 66.3,188.3 68.9,190.4 71.6,192.3 74.3,194.0 77.1,195.5 80.0,196.8 82.8,197.8 85.7,198.6 90.3,199.2 95.0,199.5 99.7,199.5 104.5,199.4 109.2,199.0 113.9,198.4 118.6,197.6 123.1,196.6 125.3,195.5 127.4,194.2 129.4,192.7 131.4,190.9 133.4,189.0 135.2,186.8 137.0,184.5 138.7,182.0 136.2,181.0 133.6,179.9 131.0,178.6 128.2,177.1 125.4,175.4 122.6,173.5 119.7,171.5 116.8,169.4 112.2,170.2 107.5,170.8 102.8,171.3 98.1,171.6 93.3,171.8 88.6,171.8 83.9,171.7 79.4,171.4 77.3,173.8 75.2,176.0 73.1,178.2 71.1,180.1 69.2,181.9 67.3,183.4 65.5,184.8Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M181.9,43.8 179.7,41.6 177.2,39.5 174.6,37.6 171.7,35.7 168.6,34.1 165.3,32.6 161.9,31.4 158.5,30.3 158.9,33.2 159.1,36.3 159.3,39.7 159.2,43.2 159.0,46.8 158.7,50.6 158.2,54.5 157.6,58.4 161.0,61.9 164.3,65.6 167.5,69.4 170.5,73.3 173.3,77.3 175.9,81.3 178.3,85.4 180.5,89.4 183.1,88.1 185.6,86.9 187.8,85.7 189.9,84.6 191.7,83.4 193.2,82.3 194.5,81.3 195.5,80.4 194.7,75.6 193.6,70.8 192.2,66.0 190.6,61.3 188.7,56.7 186.7,52.2 184.4,47.9Z" fill="#0a201b" stroke="#3b5246" stroke-width=".85"/>
+<path d="M182.1,44.7 180.0,42.6 177.7,40.7 175.2,38.9 172.5,37.2 169.6,35.7 166.6,34.3 163.5,33.1 160.3,32.0 160.6,34.8 160.9,37.7 161.0,40.9 160.9,44.1 160.8,47.5 160.5,51.0 160.0,54.6 159.4,58.2 162.6,61.5 165.6,64.9 168.6,68.5 171.4,72.1 174.0,75.8 176.4,79.5 178.7,83.3 180.8,87.0 183.2,85.8 185.4,84.7 187.5,83.6 189.3,82.5 191.0,81.4 192.5,80.4 193.7,79.5 194.8,78.6 193.9,74.2 192.8,69.7 191.5,65.3 190.0,60.9 188.3,56.7 186.4,52.5 184.3,48.5Z" fill="none" stroke="#adc2ae" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M24.0,135.0 23.8,138.9 23.8,142.9 24.0,146.7 24.4,150.4 24.9,154.1 25.7,157.5 26.7,160.8 27.8,163.8 31.4,167.1 35.1,170.2 39.1,173.2 43.3,176.0 47.6,178.6 52.0,181.0 56.5,183.2 61.1,185.1 62.8,183.9 64.7,182.4 66.7,180.7 68.8,178.8 70.9,176.7 73.2,174.4 75.5,172.0 77.8,169.4 74.7,166.1 71.6,162.6 68.6,158.9 65.6,155.0 62.7,151.0 59.9,146.9 57.3,142.7 54.8,138.4 50.5,138.3 46.3,138.1 42.1,137.8 38.1,137.5 34.3,137.0 30.6,136.4 27.2,135.7Z" fill="#0a201b" stroke="#3b5246" stroke-width=".85"/>
+<path d="M25.3,137.1 25.2,140.8 25.2,144.4 25.4,148.0 25.8,151.5 26.3,154.8 27.0,158.0 27.9,161.1 28.9,164.0 32.2,167.0 35.7,169.8 39.5,172.6 43.3,175.2 47.3,177.6 51.4,179.8 55.6,181.9 59.8,183.7 61.4,182.5 63.2,181.2 65.0,179.6 66.9,177.8 69.0,175.9 71.0,173.7 73.1,171.5 75.3,169.1 72.4,166.0 69.6,162.8 66.7,159.3 64.0,155.7 61.3,152.0 58.8,148.2 56.3,144.3 54.0,140.3 50.0,140.2 46.1,140.1 42.3,139.8 38.5,139.4 35.0,139.0 31.5,138.5 28.3,137.8Z" fill="none" stroke="#adc2ae" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M60.2,12.5 55.9,14.8 51.6,17.4 47.3,20.2 43.2,23.3 39.2,26.5 35.4,30.0 31.8,33.5 28.5,37.2 27.7,40.2 27.1,43.4 26.7,46.7 26.5,50.3 26.5,53.9 26.7,57.7 27.1,61.5 27.6,65.4 30.8,65.5 34.3,65.7 38.0,66.0 41.8,66.4 45.8,66.9 50.0,67.4 54.2,68.1 58.5,68.8 62.1,65.4 65.9,62.0 69.8,58.7 73.8,55.5 77.9,52.4 82.0,49.5 86.1,46.7 90.2,44.1 90.2,40.0 90.3,36.0 90.3,32.2 90.4,28.5 90.6,25.0 90.7,21.7 90.9,18.7 91.1,15.9 87.1,14.7 83.1,13.7 79.1,13.0 75.1,12.4 71.2,12.1 67.4,12.0 63.8,12.1Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M59.7,13.7 55.6,15.9 51.6,18.3 47.7,21.0 43.9,23.8 40.2,26.8 36.6,30.0 33.3,33.3 30.1,36.7 29.4,39.5 28.9,42.5 28.6,45.6 28.4,48.9 28.4,52.3 28.5,55.8 28.8,59.3 29.3,62.9 32.3,63.0 35.6,63.2 39.0,63.5 42.6,63.8 46.3,64.3 50.1,64.8 54.0,65.4 58.0,66.1 61.4,62.9 64.9,59.8 68.6,56.7 72.3,53.7 76.1,50.9 79.9,48.1 83.7,45.5 87.6,43.1 87.6,39.3 87.6,35.6 87.7,32.1 87.8,28.7 87.9,25.4 88.0,22.4 88.2,19.5 88.4,16.9 84.7,15.8 80.9,14.9 77.2,14.2 73.5,13.7 69.9,13.4 66.4,13.3 63.0,13.4Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M135.2,134.1 133.3,138.6 131.3,143.0 129.3,147.4 127.1,151.7 124.9,155.9 122.6,159.9 120.3,163.6 117.9,167.2 121.0,169.5 124.2,171.7 127.2,173.7 130.3,175.6 133.2,177.2 136.1,178.6 138.8,179.8 141.4,180.8 145.8,178.4 150.1,175.8 154.3,172.9 158.5,169.9 162.4,166.6 166.2,163.2 169.8,159.7 173.1,156.1 173.3,152.9 173.3,149.6 173.1,146.1 172.7,142.5 172.1,138.8 171.3,135.0 170.4,131.1 169.3,127.2 165.6,128.3 161.7,129.4 157.6,130.4 153.3,131.3 148.9,132.1 144.4,132.9 139.8,133.5Z" fill="#0a201b" stroke="#3b5246" stroke-width=".85"/>
+<path d="M136.4,135.9 134.7,140.1 132.9,144.2 130.9,148.3 128.9,152.2 126.9,156.1 124.7,159.8 122.6,163.3 120.4,166.7 123.3,168.8 126.2,170.8 129.1,172.6 131.9,174.3 134.6,175.8 137.3,177.2 139.8,178.3 142.2,179.3 146.3,177.0 150.3,174.6 154.2,171.9 158.0,169.1 161.7,166.1 165.2,162.9 168.6,159.7 171.8,156.3 171.9,153.4 171.8,150.3 171.6,147.1 171.2,143.7 170.7,140.2 170.0,136.7 169.2,133.1 168.2,129.5 164.7,130.6 161.0,131.5 157.2,132.5 153.3,133.3 149.2,134.1 145.0,134.8 140.7,135.4Z" fill="none" stroke="#adc2ae" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M91.1,15.9 90.9,18.7 90.7,21.7 90.6,25.0 90.4,28.5 90.3,32.2 90.3,36.0 90.2,40.0 90.2,44.1 94.3,46.2 98.5,48.6 102.7,51.1 107.0,53.7 111.2,56.5 115.4,59.4 119.5,62.3 123.4,65.3 127.9,64.1 132.5,63.0 136.9,62.0 141.3,61.1 145.6,60.2 149.8,59.5 153.8,58.9 157.6,58.4 158.2,54.5 158.7,50.6 159.0,46.8 159.2,43.2 159.3,39.7 159.1,36.3 158.9,33.2 158.5,30.3 154.8,27.0 150.9,23.8 146.9,20.8 142.7,18.0 138.4,15.4 134.0,13.0 129.6,10.9 125.2,9.0 121.1,9.1 116.9,9.4 112.7,9.9 108.3,10.6 104.0,11.6 99.6,12.9 95.3,14.3Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M93.7,16.6 93.5,19.2 93.4,22.1 93.3,25.1 93.1,28.4 93.0,31.8 93.0,35.4 92.9,39.0 92.9,42.8 96.7,44.8 100.6,47.0 104.5,49.3 108.5,51.8 112.4,54.4 116.3,57.0 120.1,59.8 123.8,62.6 128.0,61.5 132.2,60.4 136.3,59.5 140.4,58.6 144.4,57.8 148.3,57.2 152.0,56.6 155.6,56.1 156.1,52.5 156.6,48.9 156.8,45.4 157.0,42.0 157.1,38.7 157.0,35.6 156.8,32.7 156.4,29.9 153.0,26.9 149.3,24.0 145.6,21.2 141.7,18.6 137.7,16.2 133.7,14.0 129.6,11.9 125.5,10.2 121.7,10.3 117.8,10.6 113.8,11.1 109.7,11.8 105.7,12.7 101.6,13.8 97.6,15.1Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M58.5,68.8 54.2,68.1 50.0,67.4 45.8,66.9 41.8,66.4 38.0,66.0 34.3,65.7 30.8,65.5 27.6,65.4 24.8,69.2 22.1,73.2 19.6,77.3 17.3,81.5 15.2,85.8 13.3,90.0 11.7,94.3 10.4,98.5 11.3,103.1 12.4,107.7 13.8,112.4 15.4,117.1 17.3,121.7 19.3,126.3 21.6,130.7 24.0,135.0 27.2,135.7 30.6,136.4 34.3,137.0 38.1,137.5 42.1,137.8 46.3,138.1 50.5,138.3 54.8,138.4 56.6,134.6 58.5,130.6 60.5,126.5 62.7,122.3 64.9,118.1 67.3,113.8 69.6,109.5 72.1,105.3 70.1,100.7 68.2,96.1 66.3,91.4 64.5,86.8 62.8,82.1 61.3,77.6 59.8,73.1Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M56.5,71.1 52.6,70.4 48.6,69.9 44.8,69.4 41.1,68.9 37.5,68.6 34.1,68.3 30.8,68.0 27.8,67.9 25.2,71.5 22.7,75.3 20.4,79.1 18.3,83.0 16.4,86.9 14.6,90.9 13.1,94.8 11.7,98.7 12.6,103.0 13.7,107.3 15.1,111.7 16.6,116.0 18.3,120.3 20.2,124.6 22.2,128.7 24.4,132.7 27.4,133.4 30.7,134.0 34.1,134.5 37.7,134.9 41.4,135.3 45.2,135.6 49.2,135.8 53.1,135.9 54.8,132.3 56.6,128.6 58.5,124.8 60.5,120.9 62.6,116.9 64.7,113.0 66.9,109.0 69.2,105.1 67.4,100.8 65.6,96.5 63.8,92.2 62.2,87.9 60.6,83.5 59.1,79.3 57.8,75.1Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M112.2,103.1 115.2,107.1 118.2,111.1 121.2,115.0 124.2,119.0 127.1,122.9 129.9,126.8 132.6,130.5 135.2,134.1 139.8,133.5 144.4,132.9 148.9,132.1 153.3,131.3 157.6,130.4 161.7,129.4 165.6,128.3 169.3,127.2 171.3,122.7 173.2,118.0 174.9,113.3 176.5,108.5 177.8,103.6 178.9,98.8 179.8,94.0 180.5,89.4 178.3,85.4 175.9,81.3 173.3,77.3 170.5,73.3 167.5,69.4 164.3,65.6 161.0,61.9 157.6,58.4 153.8,58.9 149.8,59.5 145.6,60.2 141.3,61.1 136.9,62.0 132.5,63.0 127.9,64.1 123.4,65.3 122.2,69.8 121.0,74.4 119.6,79.1 118.2,83.9 116.8,88.7 115.3,93.6 113.8,98.4Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M115.2,102.6 118.0,106.3 120.8,110.0 123.6,113.7 126.3,117.4 129.0,121.0 131.6,124.6 134.1,128.1 136.5,131.5 140.8,130.9 145.1,130.3 149.3,129.5 153.4,128.8 157.3,127.9 161.2,127.0 164.8,126.0 168.3,125.0 170.2,120.8 171.9,116.5 173.4,112.0 174.9,107.6 176.1,103.1 177.2,98.6 178.0,94.2 178.7,89.8 176.7,86.1 174.4,82.4 171.9,78.6 169.3,74.9 166.5,71.3 163.6,67.7 160.5,64.3 157.4,61.0 153.8,61.5 150.1,62.1 146.2,62.7 142.2,63.5 138.2,64.4 134.0,65.3 129.8,66.3 125.6,67.4 124.5,71.6 123.3,75.9 122.1,80.3 120.8,84.7 119.4,89.2 118.0,93.7 116.6,98.2Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M72.1,105.3 69.6,109.5 67.3,113.8 64.9,118.1 62.7,122.3 60.5,126.5 58.5,130.6 56.6,134.6 54.8,138.4 57.3,142.7 59.9,146.9 62.7,151.0 65.6,155.0 68.6,158.9 71.6,162.6 74.7,166.1 77.8,169.4 82.6,169.7 87.6,169.9 92.7,169.9 97.8,169.7 102.9,169.4 108.0,168.8 113.0,168.1 117.9,167.2 120.3,163.6 122.6,159.9 124.9,155.9 127.1,151.7 129.3,147.4 131.3,143.0 133.3,138.6 135.2,134.1 132.6,130.5 129.9,126.8 127.1,122.9 124.2,119.0 121.2,115.0 118.2,111.1 115.2,107.1 112.2,103.1 107.3,103.4 102.2,103.7 97.1,104.0 92.0,104.3 86.9,104.6 81.8,104.8 76.9,105.1Z" fill="#fafff2" stroke="#3b5246" stroke-width=".85"/>
+<path d="M73.6,107.9 71.4,111.8 69.2,115.8 67.0,119.8 64.9,123.7 62.9,127.6 61.0,131.4 59.2,135.1 57.5,138.7 59.9,142.7 62.4,146.5 64.9,150.4 67.6,154.1 70.4,157.7 73.2,161.2 76.0,164.4 78.9,167.6 83.4,167.8 88.1,168.0 92.8,167.9 97.5,167.8 102.3,167.4 107.0,166.9 111.7,166.3 116.3,165.6 118.4,162.2 120.6,158.6 122.7,154.9 124.7,151.0 126.8,147.1 128.7,143.0 130.6,138.9 132.3,134.7 129.9,131.4 127.4,127.9 124.7,124.3 122.1,120.7 119.3,117.0 116.5,113.3 113.8,109.6 111.0,105.9 106.4,106.2 101.7,106.5 96.9,106.7 92.1,107.0 87.4,107.3 82.7,107.5 78.1,107.7Z" fill="none" stroke="#647d6e" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/>
+<path d="M58.5,68.8 59.8,73.1 61.3,77.6 62.8,82.1 64.5,86.8 66.3,91.4 68.2,96.1 70.1,100.7 72.1,105.3 76.9,105.1 81.8,104.8 86.9,104.6 92.0,104.3 97.1,104.0 102.2,103.7 107.3,103.4 112.2,103.1 113.8,98.4 115.3,93.6 116.8,88.7 118.2,83.9 119.6,79.1 121.0,74.4 122.2,69.8 123.4,65.3 119.5,62.3 115.4,59.4 111.2,56.5 107.0,53.7 102.7,51.1 98.5,48.6 94.3,46.2 90.2,44.1 86.1,46.7 82.0,49.5 77.9,52.4 73.8,55.5 69.8,58.7 65.9,62.0 62.1,65.4Z" fill="#0a201b" stroke="#3b5246" stroke-width=".85"/>
+<path d="M60.7,69.2 62.0,73.2 63.4,77.4 64.8,81.6 66.4,85.9 68.1,90.2 69.8,94.6 71.5,98.9 73.3,103.1 77.8,102.9 82.4,102.7 87.1,102.4 91.9,102.2 96.6,101.9 101.4,101.7 106.1,101.4 110.7,101.1 112.1,96.7 113.5,92.2 114.8,87.7 116.2,83.2 117.5,78.8 118.7,74.4 119.9,70.1 121.1,65.9 117.4,63.2 113.6,60.5 109.7,57.8 105.7,55.3 101.8,52.8 97.9,50.5 94.0,48.3 90.2,46.2 86.4,48.7 82.6,51.3 78.8,54.0 75.0,56.9 71.3,59.9 67.6,62.9 64.1,66.0Z" fill="none" stroke="#adc2ae" stroke-width=".6" stroke-dasharray="1.3 1.7" opacity=".54"/><circle r="100" cx="100" cy="100" fill="url(#grain)"/><circle r="100" cx="100" cy="100" fill="url(#shine)"/></g></svg>
+<div class="pitchNote" id="pitchNote"></div>
+</aside>
+<div class="card" id="card"><div class="head" id="top"></div><div id="flow" tabindex="-1" aria-live="polite"></div></div>
+</main>
+<footer class="pagefoot"><span class="inline" id="disclaimer"></span><span>© Саламат Серик · <span id="demoLabel"></span></span></footer>
+</div>
+<dialog class="dialog" id="ask"><h2 id="question"></h2><div class="opts" id="answers"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const symbols={
+  person:'<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  team:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m0-15a3 3 0 0 1 0 6m2 3q4 1 4 6"/>',
+  chat:'<path d="M5 18 3 22l6-2h8q5 0 5-5V8q0-5-5-5H7Q2 3 2 8v6q0 3 3 4Z"/><path d="M7 10h.3M12 10h.3M17 10h.3"/>',
+  reset:'<path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/>',
+  pin:'<path d="M12 22S4 15 4 10a8 8 0 1 1 16 0c0 5-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/>',
+  go:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  next:'<path d="m9 5 7 7-7 7"/>',back:'<path d="M20 12H4m7 7-7-7 7-7"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  both:'<path d="m1 12 5 5L16 7m-6 7 3 3L23 7"/>',
+  time:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  date:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2"/>',
+  bag:'<path d="m9 4-6 3-2 6 5 2 1-2v8h10v-8l1 2 5-2-2-6-6-3a3 3 0 0 1-6 0Z"/>',
+  shield:'<path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.5"/>'
+};
+const icon=name=>'<svg aria-hidden="true" class="ic" viewBox="0 0 24 24">'+symbols[name]+'</svg>';
+const langIsKazakh=()=>state.lang==='kk';
+const L=(ru,kk)=>langIsKazakh()?kk:ru;
+const yearNow=()=>new Date(Date.now()+18000000).getUTCFullYear();
+const dayString=d=>new Date(Date.now()+18000000+d*86400000).toISOString().slice(0,10);
+function dateLabel(date,weekday=true){
+ const d=new Date(date+'T12:00:00Z');
+ const days=L(['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],['Жс','Дс','Сс','Ср','Бс','Жм','Сб']);
+ const mon=L('января февраля марта апреля мая июня июля августа сентября октября ноября декабря','қаңтар ақпан наурыз сәуір мамыр маусым шілде тамыз қыркүйек қазан қараша желтоқсан').split(' ');
+ return (weekday?days[d.getUTCDay()]+', ':'')+d.getUTCDate()+' '+mon[d.getUTCMonth()];
+}
+const birthYears=()=>Array.from({length:9},(_,i)=>yearNow()-5-i);
+const groupOf=y=>[5,7,9,11,13].find(age=>yearNow()-y<=age+1);
+const teamLabel=y=>{const n=groupOf(y);return n+'–'+(n+1)+' '+L('лет','жас')};
+const levels=()=>[L('Первый раз','Алғаш рет'),L('Играет во дворе','Аулада ойнайды'),L('Занимался в секции','Секцияға қатысқан')];
+const slots=y=>{
+ let slots=[],n=groupOf(y);
+ for(let d=1;slots.length<3;d++){
+  const date=dayString(d),w=new Date(date+'T12:00:00Z').getUTCDay();
+  if(w<1||w>5)continue;
+  const hour=15+(n-5)/2;
+  slots.push({date,time:hour+':'+(slots.length===1?'30':'00')});
+ }
+ return slots;
+};
+const seed=lang=>({lang,role:'p',stage:0,year:null,level:null,slot:null,current:null,detail:null,filter:'all',serial:40,logs:[]});
+let state=seed('ru');
+const examples=()=>[0,1,2].map(i=>{
+ const y=yearNow()-[8,10,7][i];
+ return {year:y,level:[1,2,0][i],slot:slots(y)[i],id:31+i,status:i===0?'waiting':'ok',sample:true};
+});
+let samples=examples();
+const requests=()=>[...state.logs.filter(r=>r.status!=='gone'),...samples];
+const at=id=>requests().find(r=>r.id===Number(id));
+const label=r=>'№ '+r.id;
+const groupText=y=>L('Группа ','Топ ')+teamLabel(y);
+const place=()=>L('Атырау, мкр. Оркен, ул. Едил, 2Б/1','Атырау, Өркен ш.а., Еділ көш., 2Б/1');
+const statusName=r=>r.status==='waiting'?L('На проверке','Күтілуде'):r.status==='other'?L('Перенос','Ауыстыру'):L('Подтверждено','Расталды');
+const button=(action,text,cls='primary',symbol='go')=>'<button class="'+cls+'" data-a="'+action+'">'+text+(symbol?icon(symbol):'')+'</button>';
+const prev=(action,text=L('Назад','Артқа'))=>button(action,icon('back')+text,'back','');
+const bubble=(heading,text='')=>'<div class="bubble"><h2>'+heading+'</h2>'+(text?'<p>'+text+'</p>':'')+'</div>';
+const line=(key,val)=>'<div><dt>'+key+'</dt><dd>'+val+'</dd></div>';
+const actions=(...els)=>'<div class="opts">'+els.join('')+'</div>';
+const heading=(text,ic='check')=>'<div class="stageTitle">'+icon(ic)+'<h2>'+text+'</h2></div>';
+const hint=(s)=>'<div class="smallprint">'+icon('info')+'<span>'+s+'</span></div>';
+const msg=(ic,h,b)=>'<div class="msg"><div class="inline">'+icon(ic)+h+'</div>'+b+'</div>';
+const row=(a,b)=>'<div class="row">'+a+b+'</div>';
+const summary=r=>'<dl class="summary">'+line(L('Год рождения','Туған жылы'),r.year)+line(L('Группа','Топ'),teamLabel(r.year))+line(L('Опыт','Тәжірибесі'),levels()[r.level])+line(L('Тренировка','Жаттығу'),dateLabel(r.slot.date,false)+' · '+r.slot.time)+'</dl>';
+const progress=i=>'<div class="step"><div class="meter">'+[1,2,3,4].map(n=>'<i class="'+(i>=n?'filled':'')+'"></i>').join('')+'</div>'+L('Шаг '+i+' из 4','4 қадамның '+i+'-қадамы')+'</div>';
+function renderHeader(){
+ const s=state,p=s.role==='p',c=requests().filter(r=>r.status==='waiting').length;
+ document.documentElement.lang=s.lang;
+ $('subtitle').textContent=L('Футбол · Атырау','Футбол · Атырау');
+ $('nav').innerHTML='<button data-a="role:p" aria-pressed="'+p+'">'+icon('person')+L('Родитель','Ата-ана')+'</button><button data-a="role:t" aria-pressed="'+!p+'">'+icon('team')+L('Тренер','Жаттықтырушы')+(c?'<span class="count">'+c+'</span>':'')+'</button>';
+ for(const locale of ['ru','kk'])$(locale).setAttribute('aria-pressed',String(s.lang===locale));
+ $('reset').innerHTML=icon('reset');$('reset').title=L('Начать демо заново','Демоны қайта бастау');$('reset').setAttribute('aria-label',$('reset').title);
+ $('pitchTag').innerHTML='<i class="spot"></i>'+L('Демо · Футбольная академия','Демо · Футбол академиясы');
+ $('title').innerHTML=p?L('Первая<em>тренировка</em>','Алғашқы<em>жаттығу</em>'):L('Заявки<em>на занятие</em>','Жаттығуға<em>өтінімдер</em>');
+ $('teaser').textContent=p?L('Выберите год рождения и опыт игрока. Бот предложит группу и время, а тренер подтвердит заявку.','Ойыншының туған жылы мен тәжірибесін таңдаңыз. Бот топ пен уақытты ұсынады, ал жаттықтырушы өтінімді растайды.'):L('Заявки собраны по возрастным группам. Подтвердите тренировку, чтобы родитель получил адрес и список вещей.','Өтінімдер жас топтарына бөлінген. Жаттығуды растаған соң ата-анаға мекенжай мен қажетті заттар тізімі келеді.');
+ $('pitchNote').innerHTML=icon('pin')+L('Атырау · мкр. Оркен','Атырау · Өркен ш.а.');
+ $('disclaimer').innerHTML=icon('shield')+L('Тестовое расписание. Данные остаются на этом экране.','Сынақ кестесі. Деректер осы экранда ғана қалады.');
+ $('demoLabel').textContent=L('Демонстрация','Демо');
+ $('top').innerHTML='<div class="bot"><span class="avatar">'+icon(p?'chat':'team')+'</span><div><strong>'+(p?L('Помощник академии','Академия көмекшісі'):L('Кабинет тренера','Жаттықтырушы кабинеті'))+'</strong><small>'+(p?L('Бот · пробная запись','Бот · сынақ жазбасы'):L('Группы и заявки','Топтар мен өтінімдер'))+'</small></div></div><span class="pill">ДЕМО</span>';
+ document.body.classList.toggle('firstoff',!p||s.stage!==0||!!s.current);
+}
+
+function parent(){
+ const s=state,r=at(s.current);
+ if(r){
+  if(r.status==='ok'){
+   return heading(L('Тренировка подтверждена','Жаттығу расталды'))+
+   '<div class="ticket"><div class="line"><strong>'+dateLabel(r.slot.date)+'</strong><strong class="time">'+r.slot.time+'</strong></div><p>'+groupText(r.year)+' · '+label(r)+'</p><div class="stub">'+place()+'</div></div>'+
+   msg('bag',L('Что взять с собой','Өзіңізбен не алу керек'),L('Спортивную форму, чистую обувь для тренировки и бутылку воды. Приходите за 10 минут до начала.','Спорт киімін, жаттығуға арналған таза аяқкиім мен су алып келіңіз. 10 минут ерте келіңіз.'))+
+   (r.reminded?msg('time',L('Пример напоминания за час','Бір сағат бұрынғы ескерту үлгісі'),L('Сегодня ждём вас в '+r.slot.time+'. Не забудьте форму и воду.','Бүгінгі жаттығу уақыты — '+r.slot.time+'. Спорт киімі мен суды ұмытпаңыз.')):button('remind',L('Как придёт напоминание','Ескертуді көру'),'secondary','time'))+
+   row(button('change',L('Сменить дату','Ауыстыру'),'linkaction',''),button('cancel',L('Отменить','Бас тарту'),'linkaction danger',''))+
+   hint(L('Тестовая запись. Улица указана как ориентир. Точку сбора уточняет тренер.','Сынақ жазбасы. Мекенжай бағдар үшін көрсетілген. Кездесу орнын жаттықтырушы нақтылайды.'));
+  }
+  if(r.status==='other')return heading(L('Нужно другое время','Басқа уақыт керек'),'time')+msg('chat',L('Ответ тренера','Жаттықтырушының жауабы'),L('Эта группа уже заполнена. Выберите другой день, год рождения и опыт сохранились.','Бұл топта орын қалмады. Басқа күнді таңдаңыз. Туған жылы мен тәжірибесі сақталды.'))+summary(r)+button('change',L('Выбрать другой день','Басқа күнді таңдау'))+button('cancel',L('Отозвать заявку','Өтінімді қайтарып алу'),'back','');
+  return heading(L('Заявка ','Өтінім ')+label(r)+' · '+L('у тренера','жаттықтырушыда'),'time')+
+   '<p class="desc">'+L('В демо вы можете сами подтвердить запись от лица тренера.','Демода жаттықтырушы атынан өтінімді өзіңіз растай аласыз.')+'</p>'+summary(r)+
+   button('asCoach',L('Открыть как тренер','Жаттықтырушы ретінде ашу'))+row(button('change',L('Сменить время','Уақытты ауыстыру'),'back',''),button('cancel',L('Отозвать заявку','Өтінімді қайтару'),'back danger',''));
+ }
+ if(s.stage===5)return heading(L('Заявка отменена','Өтінім жойылды'))+bubble(L('Попробуем ещё раз?','Қайта бастаймыз ба?'),L('Тренер больше не видит эту заявку в списке.','Жаттықтырушы бұл өтінімді енді тізімнен көрмейді.'))+button('again',L('Новая запись','Жаңа жазба'));
+ let top=progress(s.stage+1);
+ if(s.stage>0)top+='<div class="crumb">'+button('stage:0',s.year+' · '+teamLabel(s.year),'chip','both')+(s.stage>=2?button('stage:1',levels()[s.level],'chip','both'):'')+'</div>';
+ if(s.stage===0)return top+bubble(L('В каком году родился игрок?','Ойыншы қай жылы туған?'),L('Выберите любой год для примера. Я подберу возрастную группу.','Мысал үшін кез келген жылды таңдаңыз. Жасына сай топты ұсынамын.'))+
+  '<div class="opts years">'+birthYears().map(y=>button('year:'+y,y,'pick','')).join('')+'</div>'+
+  hint(L('Это демо. Имя и телефон не нужны. Настоящая запись не создаётся.','Бұл демо. Аты-жөні мен телефоны қажет емес. Нақты жазба жасалмайды.'));
+ if(s.stage===1)return top+bubble(L('Уже играли в футбол?','Бұрын футбол ойнадыңыз ба?'),L('Так тренер поймёт, с чего начать первое занятие.','Бұл жаттықтырушыға алғашқы жаттығуды жоспарлауға көмектеседі.'))+actions(...levels().map((v,i)=>button('exp:'+i,'<span>'+v+'</span>','pick','next')))+prev('stage:0');
+ if(s.stage===2)return top+bubble(L('Когда удобно прийти?','Қай күні келуге ыңғайлы?'),groupText(s.year)+' · '+L('Время Атырау, UTC+5. Расписание для примера.','Атырау уақыты, UTC+5. Үлгі кесте.'))+
+  actions(...slots(s.year).map((o,i)=>o.date===s.avoid?'':button('slot:'+i,icon('date')+'<span>'+dateLabel(o.date)+'</span><strong>'+o.time+'</strong>','day','next')))+prev('stage:1');
+ return top+heading(L('Проверьте заявку','Өтінімді тексеріңіз'),'date')+summary(s)+button('apply',L('Передать тренеру в демо','Демода жаттықтырушыға жіберу'))+prev('stage:2',L('Выбрать другое время','Басқа уақытты таңдау'));
+}
+function coach(){
+ const items=requests(),r=at(state.detail);
+ if(r){
+  let own=!r.sample;
+  const title=(own?L('Ваша заявка ','Сіздің өтініміңіз '):L('Пример ','Үлгі '))+label(r);
+  let info=heading(title,r.status==='ok'?'check':'person')+summary(r);
+  if(r.status==='waiting')info+=actions(button('confirm:'+r.id,L('Подтвердить тренировку','Жаттығуды растау'),'primary','check'),button('other:'+r.id,L('Предложить другой день','Басқа күн ұсыну'),'secondary','date'));
+  else{
+    info+=r.status==='ok'?msg('both',L('Запись подтверждена','Жазба расталды'),L('В чате родителя появились адрес поля, время и памятка.','Ата-ана чатында мекенжай, уақыт пен нұсқаулық көрсетіледі.')):msg('date',L('Запрос на перенос','Ауыстыру сұрауы'),L('Теперь родитель может выбрать другой день.','Енді ата-ана басқа күнді таңдай алады.'));
+    if(own)info+=button('role:p',L('Прочитать ответ как родитель','Ата-ана ретінде жауапты оқу'));
+  }
+  return info+prev('list',L('К списку игроков','Ойыншылар тізімі'))+hint(L('Кнопки показывают результат только в этом демо.','Түймелер тек осы демода жұмыс істейді.'));
+ }
+ const show=items.filter(x=>state.filter==='all'||state.filter===x.status);
+ let html=heading(L('Первые тренировки','Алғашқы жаттығулар'),'team')+'<div class="filter">';
+ for(const [key,txt] of [['all',L('Все','Барлығы')],['waiting',L('Новые','Жаңа')],['ok',L('Приняты','Расталды')]]){
+   const n=items.filter(x=>key==='all'||key===x.status).length;
+   html+='<button data-a="filter:'+key+'" aria-pressed="'+(state.filter===key)+'">'+txt+' · '+n+'</button>';
+ }
+ html+='</div>';
+ if(!show.length)html+=bubble(L('Список пуст','Тізім бос'),L('Откройте вкладку «Все» или создайте заявку в роли родителя.','Барлық өтінімдерді қараңыз немесе ата-ана ретінде жазылыңыз.'));
+ const groups=[...new Set(show.map(x=>groupOf(x.year)))].sort((a,b)=>a-b);
+ for(const age of groups){
+   const rows=show.filter(x=>groupOf(x.year)===age).sort((a,b)=>Number(!!a.sample)-Number(!!b.sample)||a.slot.date.localeCompare(b.slot.date));
+   html+='<h3 class="group">'+groupText(rows[0].year)+'</h3>'+actions(...rows.map(x=>button('open:'+x.id,'<span>'+(x.sample?label(x):L('Ваша заявка','Сіздің өтініміңіз'))+' · '+x.year+'<small>'+levels()[x.level]+'</small><small>'+dateLabel(x.slot.date,false)+' · '+x.slot.time+'</small></span><b class="flag '+(x.status==='waiting'?'waiting':'')+'">'+statusName(x)+'</b>','action'+(x.sample?'':' mine'),'next')));
+ }
+ return html+hint(L('В списке есть вымышленные заявки для примера.','Тізімде мысал ретінде ойдан шығарылған өтінімдер бар.'));
+}
+function render(){
+ renderHeader();$('flow').innerHTML='<section>'+(state.role==='p'?parent():coach())+'</section>';
+}
+function act(cmd){
+ const [key,arg]=cmd.split(':'),n=Number(arg),s=state,r=at(s.current);
+ if(key==='lang'&&['kk','ru'].includes(arg))s.lang=arg;
+ if(key==='role'&&['p','t'].includes(arg)){s.role=arg;s.detail=null;s.filter='all'}
+ if(key==='stage'&&n>=0&&n<s.stage){s.stage=n;if(n===0)s.avoid=null}
+ if(key==='year'&&birthYears().includes(n)){s.year=n;s.stage=1}
+ if(key==='exp'&&levels()[n]){s.level=n;s.stage=2}
+ if(key==='slot'&&slots(s.year)[n]){s.slot=slots(s.year)[n];s.stage=3}
+ if(key==='apply'&&!r&&s.stage===3){
+   if(!slots(s.year).some(x=>x.date===s.slot.date&&x.time===s.slot.time)){s.stage=2;return}
+   s.current=++s.serial;
+   s.logs.unshift({id:s.current,year:s.year,level:s.level,slot:s.slot,status:'waiting'});
+ }
+ if(key==='asCoach'&&r){s.role='t';s.detail=r.id;s.filter='all'}
+ if(key==='open'&&at(n))s.detail=n;
+ if(key==='filter')s.filter=arg;
+ if((key==='confirm'||key==='other')&&s.role==='t'&&s.detail===n&&at(n)?.status==='waiting')at(n).status=key==='confirm'?'ok':'other';
+ if(key==='list'){s.detail=null;s.filter='all'}
+ if(key==='remind'&&r?.status==='ok')r.reminded=true;
+ if(key==='change'&&r){r.status='gone';s.stage=2;s.avoid=r.slot.date;s.slot=null;s.current=null}
+ if(key==='again'){s.stage=0;s.avoid=null}
+ if(key==='reset'||key==='cancel'){
+  $('question').textContent=key==='reset'?L('Начать демо заново?','Демоны қайта бастайсыз ба?'):L('Отозвать эту заявку?','Өтінімді қайтарып аласыз ба?');
+  $('answers').innerHTML=button(key==='reset'?'clear':'drop',key==='reset'?L('Да, начать заново','Иә, қайта бастау'):L('Да, отозвать','Иә, қайтару'))+button('stay',L('Вернуться','Қайту'),'secondary','');
+  $('ask').showModal();return;
+ }
+ if(['drop','stay','clear'].includes(key))$('ask').close();
+ if(key==='drop'&&r){r.status='gone';s.current=null;s.stage=5}
+ if(key==='clear'){state=seed(s.lang);samples=examples()}
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-a]');if(!btn)return;
+ const command=btn.dataset.a;
+ act(command);
+ if($('ask').open||command==='stay')return;
+ render();
+ if(!command.startsWith('lang:')){
+   $('flow').focus({preventScroll:true});
+   if(window.innerWidth<=790)window.scrollTo(0,0);
+ }
+});
+render();
+</script>
+</body>
+</html>
